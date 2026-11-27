@@ -14,9 +14,26 @@ A world-class, premium redesign of the **Association of Medical Biochemists of I
 
 ---
 
-## 🏛️ Integrated Event Albums (64 Total High-Definition Photos)
+## 🏛️ Integrated Event Albums (91 Total High-Definition Photos)
 
-1. **3rd TN State AMBI Conference (TAMBICON 2026)**
+1. **BIOMATRIX '26 - CME ("Connecting the Molecular Dots")**
+   - **Date**: 26th November 2026
+   - **Venue**: Auditorium, Government Medical College, Karur
+   - **Organiser**: Department of Biochemistry, Government Medical College, Karur & AMBI TN
+   - **Accreditation**: 2 TNMC Credit Hours & 5 TN Dr. M.G.R. Medical University Credit Points
+   - **Topics**: Molecular Diagnostics, Clinical Biochemistry, Point-of-Care Insights, Case Discussions
+   - **Photos**: 9 curated photos in [`assets/biomatrix-2026/`](assets/biomatrix-2026/) (High-res cloud CDN enabled)
+   - **Action**: Direct link to Details & Registration ([ambitn.org](https://www.ambitn.org))
+
+2. **POCT Decoded 2026 (CME & Hands-on Workshop)**
+   - **Date**: 13th November 2026
+   - **Venue**: Tirunelveli Medical College, Tirunelveli
+   - **Organiser**: Department of Biochemistry, Tirunelveli Medical College & AMBI TN
+   - **Topics**: Point-of-Care Testing (POCT), Diagnostic Accuracy, Rapid Testing Technologies, Device Calibration, Quality Control
+   - **Photos**: 18 curated photos in [`assets/poct-decoded-2026/`](assets/poct-decoded-2026/)
+   - **Action**: Direct link to Details & Registration ([ambitn.org](https://www.ambitn.org))
+
+3. **3rd TN State AMBI Conference (TAMBICON 2026)**
    - **Date**: 26/10/2026 – 28/10/2026
    - **Venue**: Madras Medical College (MMC), Chennai
    - **Organiser**: Institute of Biochemistry
@@ -24,13 +41,13 @@ A world-class, premium redesign of the **Association of Medical Biochemists of I
    - **Photos**: 18 curated photos in [`assets/tambicon-2026/`](assets/tambicon-2026/)
    - **Action**: Direct link to Details & Registration ([ambitn.org](https://www.ambitn.org))
 
-2. **Molecular Oncology Workshop 2026**
+4. **Molecular Oncology Workshop 2026**
    - **Date**: 29th & 30th October 2026
    - **Venue**: Department of Biochemistry, Thanjavur Medical College
    - **Category**: CME-cum-Hands-on Workshop
    - **Photos**: 32 curated photos in [`assets/molecular-oncology-2026/`](assets/molecular-oncology-2026/)
 
-3. **Pedigree 2025**
+5. **Pedigree 2025**
    - **Category**: Annual State Conference & Academic Symposium
    - **Photos**: 14 web-optimized photos in [`assets/pedigree-2025/`](assets/pedigree-2025/)
    - **Cloud Link**: Direct Google Drive folder
@@ -39,7 +56,7 @@ A world-class, premium redesign of the **Association of Medical Biochemists of I
 
 ## ✨ Features & Capabilities
 
-- **Automatic Sliding Hero Showcase**: Automatically rotates through all events every 5.5s with smart pause-on-hover, glassmorphic `<` and `>` arrow navigation, live counter badge (`01 / 03`), and indicator pills.
+- **Automatic Sliding Hero Showcase**: Automatically rotates through all events every 5.5s with smart pause-on-hover, glassmorphic `<` and `>` arrow navigation, live counter badge (`01 / 04`), and indicator pills.
 - **Full Mobile Phone Compatibility**:
   - Native touch-swipe gestures on the hero carousel (swipe left/right to change events).
   - Native touch-swipe on the full-screen lightbox (swipe left/right to browse photos).

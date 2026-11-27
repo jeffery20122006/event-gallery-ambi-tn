@@ -1,22 +1,22 @@
-<!-- =======================================================================
-     AMBI TN - PREMIER CINEMATIC EVENT GALLERY EMBED
-     Scope-Isolated for Wix Studio & Wix Editor Embed HTML / iframe Component
-     Theme: Dark Navy (#080F1E) | Deep Blue (#111D35) | Cyan (#00C8FF) | Gold (#F2B544)
-     ======================================================================= -->
-<div id="ambitn-gallery-root">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>AMBI TN Event Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
   <style>
-    /* CSS Variables & Reset */
+    /* CSS Variables & Scoped Reset */
     #ambitn-gallery-root {
       --bg-navy: #080F1E;
       --surface-blue: #111D35;
       --surface-blue-elevated: #162544;
-      --surface-glass: rgba(17, 29, 53, 0.72);
+      --surface-glass: rgba(17, 29, 53, 0.75);
       --surface-glass-border: rgba(0, 200, 255, 0.16);
-      --surface-glass-hover: rgba(22, 37, 68, 0.88);
+      --surface-glass-hover: rgba(22, 37, 68, 0.9);
       
       --accent-cyan: #00C8FF;
       --accent-cyan-glow: rgba(0, 200, 255, 0.35);
@@ -35,40 +35,75 @@
       font-family: var(--font-main);
       background-color: var(--bg-navy);
       background-image: 
-        radial-gradient(circle at 15% 10%, rgba(0, 200, 255, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(242, 181, 68, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 50% 70%, rgba(30, 58, 138, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 10% 15%, rgba(0, 200, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 90% 25%, rgba(242, 181, 68, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(30, 58, 138, 0.22) 0%, transparent 60%),
         var(--bg-navy);
       color: var(--text-primary);
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      line-height: 1.6;
-      position: relative;
-      overflow-x: hidden;
       width: 100%;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    #ambitn-gallery-root *,
-    #ambitn-gallery-root *::before,
+    #ambitn-gallery-root *, 
+    #ambitn-gallery-root *::before, 
     #ambitn-gallery-root *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    /* Container wrapper */
     #ambitn-gallery-root .gallery-shell {
       max-width: 1400px;
       margin: 0 auto;
-      padding: 32px 24px 80px 24px;
+      padding: 36px 24px 80px 24px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* ---------------- SECTION 1: CINEMATIC HERO ---------------- */
+    /* Ambient animated floating light orbs */
+    #ambitn-gallery-root .ambient-glow-mesh {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    #ambitn-gallery-root .ambient-orb-1 {
+      position: absolute;
+      top: 5%;
+      left: 10%;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 200, 255, 0.12) 0%, transparent 70%);
+      animation: ambientFloat1 18s ease-in-out infinite alternate;
+    }
+    #ambitn-gallery-root .ambient-orb-2 {
+      position: absolute;
+      top: 45%;
+      right: 5%;
+      width: 550px;
+      height: 550px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 181, 68, 0.08) 0%, transparent 70%);
+      animation: ambientFloat2 22s ease-in-out infinite alternate;
+    }
+    @keyframes ambientFloat1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, -40px) scale(1.15); }
+      100% { transform: translate(-30px, 30px) scale(0.95); }
+    }
+    @keyframes ambientFloat2 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-45px, 35px) scale(1.12); }
+      100% { transform: translate(40px, -30px) scale(0.92); }
+    }
+
+    /* ---------------- SECTION 1: HERO ---------------- */
     #ambitn-gallery-root .hero-section {
-      position: relative;
       margin-bottom: 50px;
     }
 
@@ -76,12 +111,18 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 16px;
+      padding: 7px 18px;
       background: rgba(0, 200, 255, 0.08);
-      border: 1px solid rgba(0, 200, 255, 0.25);
+      border: 1px solid rgba(0, 200, 255, 0.3);
       border-radius: 999px;
       margin-bottom: 20px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 16px rgba(0, 200, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    #ambitn-gallery-root .hero-badge-strip:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 22px rgba(0, 200, 255, 0.3);
     }
 
     #ambitn-gallery-root .hero-pulse-dot {
@@ -90,24 +131,21 @@
       background: var(--accent-cyan);
       border-radius: 50%;
       box-shadow: 0 0 10px var(--accent-cyan);
-      animation: ambitnPulse 2s infinite;
+      animation: pulseRadar 2s infinite ease-in-out;
     }
 
-    @keyframes ambitnPulse {
-      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 8px var(--accent-cyan); }
-      50% { transform: scale(1.3); opacity: 0.7; box-shadow: 0 0 16px var(--accent-cyan); }
+    @keyframes pulseRadar {
+      0% { transform: scale(0.95); opacity: 0.9; box-shadow: 0 0 0 0 rgba(0, 200, 255, 0.6); }
+      70% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 0 10px rgba(0, 200, 255, 0); }
+      100% { transform: scale(0.95); opacity: 0.9; box-shadow: 0 0 0 0 rgba(0, 200, 255, 0); }
     }
 
     #ambitn-gallery-root .hero-badge-text {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-cyan);
-    }
-
-    #ambitn-gallery-root .hero-title-group {
-      margin-bottom: 32px;
     }
 
     #ambitn-gallery-root .hero-main-title {
@@ -116,11 +154,17 @@
       letter-spacing: -0.02em;
       line-height: 1.1;
       text-transform: uppercase;
-      background: linear-gradient(135deg, #FFFFFF 30%, #E2E8F0 60%, var(--accent-cyan) 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, var(--accent-cyan) 80%, #FFFFFF 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-      display: block;
+      animation: textShimmer 8s ease-in-out infinite alternate;
+      margin-bottom: 8px;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
 
     #ambitn-gallery-root .hero-subtitle {
@@ -129,8 +173,8 @@
       font-weight: 600;
       font-style: italic;
       color: var(--accent-gold);
-      margin-bottom: 14px;
-      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(242, 181, 68, 0.2);
     }
 
     #ambitn-gallery-root .hero-description {
@@ -140,30 +184,29 @@
       line-height: 1.65;
     }
 
-    /* ---------------- SECTION 1: HERO SLIDER CAROUSEL (BIGGEST WINDOW) ---------------- */
+    /* ---------------- SECTION 1: HERO SLIDER CAROUSEL ---------------- */
     #ambitn-gallery-root .featured-hero-carousel {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
       background: var(--surface-blue);
       border: 1px solid var(--surface-glass-border);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 200, 255, 0.08);
-      min-height: 480px;
+      min-height: 520px;
       display: flex;
-      align-items: stretch;
-      transition: var(--transition-smooth);
+      margin-bottom: 50px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 200, 255, 0.08);
+      transition: all 0.4s ease;
     }
 
     #ambitn-gallery-root .featured-hero-carousel:hover {
       border-color: rgba(0, 200, 255, 0.35);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 50px rgba(0, 200, 255, 0.16);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 200, 255, 0.15);
     }
 
     #ambitn-gallery-root .hero-slides-wrapper {
       position: relative;
       width: 100%;
-      min-height: 480px;
-      display: flex;
+      min-height: 520px;
     }
 
     #ambitn-gallery-root .hero-slide-item {
@@ -171,8 +214,7 @@
       inset: 0;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      transform: scale(1.02);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s ease;
       display: flex;
       align-items: flex-end;
       z-index: 1;
@@ -181,7 +223,6 @@
     #ambitn-gallery-root .hero-slide-item.active {
       opacity: 1;
       visibility: visible;
-      transform: scale(1);
       z-index: 2;
     }
 
@@ -189,148 +230,169 @@
       position: absolute;
       inset: 0;
       z-index: 1;
+      overflow: hidden;
     }
 
     #ambitn-gallery-root .hero-slide-bg-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
-      transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+      object-position: center 30%;
+      transform: scale(1.05);
+      transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     #ambitn-gallery-root .hero-slide-item.active .hero-slide-bg-img {
-      transform: scale(1.04);
+      animation: kenBurnsZoom 7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes kenBurnsZoom {
+      0% { transform: scale(1.08); }
+      100% { transform: scale(1); }
     }
 
     #ambitn-gallery-root .hero-slide-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, 
-        rgba(8, 15, 30, 0.25) 0%, 
-        rgba(8, 15, 30, 0.65) 50%, 
-        rgba(8, 15, 30, 0.96) 100%);
-      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 15, 30, 0.2) 0%,
+        rgba(8, 15, 30, 0.55) 45%,
+        rgba(8, 15, 30, 0.95) 100%
+      );
     }
 
     #ambitn-gallery-root .hero-slide-content {
       position: relative;
       z-index: 3;
-      padding: clamp(24px, 4vw, 44px);
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 48px;
+      max-width: 820px;
+    }
+
+    #ambitn-gallery-root .hero-slide-item.active .hero-meta-badges {
+      animation: heroFadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+    #ambitn-gallery-root .hero-slide-item.active .hero-slide-title {
+      animation: heroFadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    }
+    #ambitn-gallery-root .hero-slide-item.active .hero-slide-desc {
+      animation: heroFadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+    #ambitn-gallery-root .hero-slide-item.active .hero-slide-actions {
+      animation: heroFadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
     }
 
     #ambitn-gallery-root .hero-meta-badges {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
     #ambitn-gallery-root .badge-pill {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
       border-radius: 999px;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    #ambitn-gallery-root .badge-pill.gold {
-      background: rgba(242, 181, 68, 0.15);
-      color: var(--accent-gold);
-      border: 1px solid rgba(242, 181, 68, 0.4);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     #ambitn-gallery-root .badge-pill.cyan {
       background: rgba(0, 200, 255, 0.15);
       color: var(--accent-cyan);
-      border: 1px solid rgba(0, 200, 255, 0.4);
+      border: 1px solid rgba(0, 200, 255, 0.35);
+    }
+
+    #ambitn-gallery-root .badge-pill.gold {
+      background: rgba(242, 181, 68, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(242, 181, 68, 0.35);
     }
 
     #ambitn-gallery-root .badge-pill.glass {
-      background: rgba(255, 255, 255, 0.1);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(8px);
     }
 
     #ambitn-gallery-root .hero-slide-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
-      font-weight: 800;
-      color: #FFFFFF;
-      letter-spacing: -0.01em;
+      font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+      font-weight: 700;
       line-height: 1.2;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
     }
 
     #ambitn-gallery-root .hero-slide-desc {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #CBD5E1;
-      max-width: 740px;
       line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 680px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
     #ambitn-gallery-root .hero-slide-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 14px;
-      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Buttons */
     #ambitn-gallery-root .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, #00C8FF 0%, #0088FE 100%);
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, #0099cc 100%);
       color: #080F1E;
       font-weight: 700;
       font-size: 0.95rem;
-      letter-spacing: 0.03em;
       padding: 13px 26px;
       border-radius: 12px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 8px 24px var(--accent-cyan-glow);
+      box-shadow: 0 8px 24px rgba(0, 200, 255, 0.35);
       transition: var(--transition-smooth);
       text-decoration: none;
     }
 
     #ambitn-gallery-root .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(0, 200, 255, 0.55);
-      filter: brightness(1.08);
+      box-shadow: 0 12px 30px rgba(0, 200, 255, 0.55);
+      background: linear-gradient(135deg, #33d4ff 0%, #00a8e0 100%);
     }
 
     #ambitn-gallery-root .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(17, 29, 53, 0.85);
-      color: #FFFFFF;
+      background: var(--surface-glass);
+      color: var(--text-primary);
       font-weight: 600;
       font-size: 0.95rem;
-      padding: 12px 22px;
+      padding: 13px 24px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--surface-glass-border);
       cursor: pointer;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       transition: var(--transition-smooth);
       text-decoration: none;
     }
 
     #ambitn-gallery-root .btn-secondary:hover {
-      background: rgba(22, 37, 68, 0.95);
+      background: var(--surface-glass-hover);
       border-color: var(--accent-cyan);
       color: var(--accent-cyan);
       transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 200, 255, 0.2);
     }
 
     #ambitn-gallery-root .btn-icon {
@@ -339,109 +401,97 @@
       fill: currentColor;
     }
 
-    /* Cool Manual Carousel Nav Buttons */
-    #ambitn-gallery-root .hero-nav-arrow {
+    #ambitn-gallery-root .carousel-nav-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 52px;
-      height: 52px;
+      z-index: 10;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: rgba(14, 24, 44, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(0, 200, 255, 0.35);
-      color: var(--accent-cyan);
+      background: rgba(17, 29, 53, 0.85);
+      border: 1px solid var(--surface-glass-border);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 15;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      transition: var(--transition-smooth);
     }
 
-    #ambitn-gallery-root .hero-nav-arrow:hover {
+    #ambitn-gallery-root .carousel-nav-btn:hover {
       background: var(--accent-cyan);
       color: #080F1E;
       border-color: var(--accent-cyan);
-      box-shadow: 0 0 30px var(--accent-cyan-glow);
-      transform: translateY(-50%) scale(1.12);
+      box-shadow: 0 0 24px var(--accent-cyan-glow);
+      transform: translateY(-50%) scale(1.1);
     }
 
-    #ambitn-gallery-root .hero-nav-arrow.prev { left: 20px; }
-    #ambitn-gallery-root .hero-nav-arrow.next { right: 20px; }
+    #ambitn-gallery-root .carousel-nav-btn.prev { left: 24px; }
+    #ambitn-gallery-root .carousel-nav-btn.next { right: 24px; }
 
-    /* Slide Indicators & Pagination */
     #ambitn-gallery-root .hero-carousel-pagination {
       position: absolute;
       bottom: 24px;
       right: 32px;
+      z-index: 10;
       display: flex;
       align-items: center;
-      gap: 10px;
-      z-index: 15;
-      background: rgba(8, 15, 30, 0.65);
-      backdrop-filter: blur(10px);
-      padding: 6px 14px;
+      gap: 8px;
+      background: rgba(8, 15, 30, 0.7);
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--surface-glass-border);
+      backdrop-filter: blur(10px);
     }
 
     #ambitn-gallery-root .hero-pagination-dot {
-      width: 24px;
-      height: 6px;
-      border-radius: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       background: rgba(255, 255, 255, 0.25);
       border: none;
       cursor: pointer;
-      padding: 0;
-      transition: all 0.4s ease;
-    }
-
-    #ambitn-gallery-root .hero-pagination-dot:hover {
-      background: rgba(255, 255, 255, 0.6);
+      transition: all 0.3s ease;
     }
 
     #ambitn-gallery-root .hero-pagination-dot.active {
-      width: 48px;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
-      box-shadow: 0 0 12px var(--accent-cyan-glow);
+      width: 26px;
+      border-radius: 999px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
     }
 
     #ambitn-gallery-root .hero-slide-counter-badge {
-      font-size: 0.78rem;
+      margin-left: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
+      color: var(--accent-gold);
       letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      margin-left: 6px;
     }
 
     /* ---------------- SECTION 4: FILTER CONTROLS BAR ---------------- */
     #ambitn-gallery-root .filter-toolbar {
-      position: sticky;
-      top: 16px;
-      z-index: 40;
-      background: rgba(17, 29, 53, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface-blue);
       border: 1px solid var(--surface-glass-border);
-      border-radius: 18px;
-      padding: 14px 20px;
+      border-radius: 16px;
+      padding: 16px 20px;
       margin-bottom: 40px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      flex-wrap: wrap;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     #ambitn-gallery-root .filter-tabs-group {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     #ambitn-gallery-root .filter-tab-btn {
@@ -449,10 +499,10 @@
       border: 1px solid transparent;
       color: var(--text-secondary);
       font-family: var(--font-main);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       padding: 8px 16px;
-      border-radius: 999px;
+      border-radius: 10px;
       cursor: pointer;
       transition: var(--transition-smooth);
     }
@@ -460,13 +510,15 @@
     #ambitn-gallery-root .filter-tab-btn:hover {
       color: #FFFFFF;
       background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
     }
 
     #ambitn-gallery-root .filter-tab-btn.active {
-      background: rgba(0, 200, 255, 0.15);
-      color: var(--accent-cyan);
-      border-color: rgba(0, 200, 255, 0.4);
-      box-shadow: 0 0 16px rgba(0, 200, 255, 0.2);
+      color: #080F1E;
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px var(--accent-cyan-glow);
     }
 
     #ambitn-gallery-root .filter-inputs-group {
@@ -478,140 +530,134 @@
 
     #ambitn-gallery-root .search-box-wrapper {
       position: relative;
-      min-width: 230px;
+      display: flex;
+      align-items: center;
     }
 
     #ambitn-gallery-root .search-icon {
       position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
+      left: 14px;
       width: 16px;
       height: 16px;
       fill: var(--text-muted);
       pointer-events: none;
+      transition: fill 0.3s ease;
     }
 
     #ambitn-gallery-root .search-input {
-      width: 100%;
-      background: rgba(8, 15, 30, 0.7);
+      background: rgba(8, 15, 30, 0.8);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 8px 14px 8px 36px;
+      padding: 9px 14px 9px 38px;
+      color: var(--text-primary);
       font-family: var(--font-main);
-      font-size: 0.88rem;
-      color: #FFFFFF;
-      outline: none;
+      font-size: 0.9rem;
+      width: 220px;
       transition: var(--transition-smooth);
     }
 
     #ambitn-gallery-root .search-input:focus {
+      outline: none;
       border-color: var(--accent-cyan);
-      box-shadow: 0 0 12px rgba(0, 200, 255, 0.25);
-    }
-
-    #ambitn-gallery-root .search-input::placeholder {
-      color: var(--text-muted);
+      box-shadow: 0 0 18px var(--accent-cyan-glow);
+      width: 260px;
     }
 
     #ambitn-gallery-root .year-select {
-      background: rgba(8, 15, 30, 0.7);
+      background: rgba(8, 15, 30, 0.8);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 9px 16px;
+      color: var(--text-primary);
       font-family: var(--font-main);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #FFFFFF;
-      outline: none;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: var(--transition-smooth);
     }
 
     #ambitn-gallery-root .year-select:focus {
+      outline: none;
       border-color: var(--accent-cyan);
+      box-shadow: 0 0 16px var(--accent-cyan-glow);
     }
 
     /* ---------------- SECTION 2: EVENT ALBUMS GRID ---------------- */
+    #ambitn-gallery-root .albums-section {
+      margin-bottom: 60px;
+    }
+
     #ambitn-gallery-root .albums-section-header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     #ambitn-gallery-root .section-heading {
       font-size: 1.6rem;
       font-weight: 700;
       color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    #ambitn-gallery-root .section-heading::before {
-      content: '';
-      display: inline-block;
-      width: 4px;
-      height: 24px;
-      background: linear-gradient(180deg, var(--accent-cyan), var(--accent-gold));
-      border-radius: 2px;
+      letter-spacing: -0.01em;
     }
 
     #ambitn-gallery-root .albums-count-badge {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 200, 255, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 200, 255, 0.2);
     }
 
     #ambitn-gallery-root .albums-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 30px;
     }
 
-    /* Album Card */
     #ambitn-gallery-root .album-card {
       background: var(--surface-blue);
       border: 1px solid var(--surface-glass-border);
       border-radius: 20px;
       overflow: hidden;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      transition: var(--transition-smooth);
-      position: relative;
-      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: cardEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     #ambitn-gallery-root .album-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(0, 200, 255, 0.4);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 200, 255, 0.12);
+      transform: translateY(-8px) scale(1.012);
+      border-color: rgba(0, 200, 255, 0.45);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 32px rgba(0, 200, 255, 0.22);
     }
 
     #ambitn-gallery-root .album-card-cover {
       position: relative;
-      width: 100%;
       height: 240px;
       overflow: hidden;
-      background: #0B1325;
+      background: #0d1628;
     }
 
     #ambitn-gallery-root .album-card-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      color: transparent;
+      background: #0d1628;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     #ambitn-gallery-root .album-card:hover .album-card-img {
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
     #ambitn-gallery-root .album-card-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 15, 30, 0.1) 0%, rgba(8, 15, 30, 0.8) 100%);
+      background: linear-gradient(180deg, rgba(8, 15, 30, 0.1) 0%, rgba(8, 15, 30, 0.7) 100%);
     }
 
     #ambitn-gallery-root .album-badge-top-left {
@@ -630,37 +676,44 @@
 
     #ambitn-gallery-root .album-card-body {
       padding: 24px;
+      flex-grow: 1;
       display: flex;
       flex-direction: column;
-      flex-grow: 1;
-      gap: 12px;
     }
 
     #ambitn-gallery-root .album-category-row {
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
     #ambitn-gallery-root .album-category-tag {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent-cyan);
     }
 
     #ambitn-gallery-root .album-card-title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
       color: #FFFFFF;
-      line-height: 1.3;
+      transition: color 0.3s ease;
+    }
+
+    #ambitn-gallery-root .album-card:hover .album-card-title {
+      color: var(--accent-cyan);
     }
 
     #ambitn-gallery-root .album-card-desc {
       font-size: 0.92rem;
       color: var(--text-secondary);
       line-height: 1.55;
+      margin-bottom: 20px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -674,59 +727,55 @@
       justify-content: space-between;
       padding-top: 16px;
       border-top: 1px solid var(--border-subtle);
-      margin-top: auto;
     }
 
     #ambitn-gallery-root .album-btn-view {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(0, 200, 255, 0.12);
+      gap: 6px;
+      background: transparent;
+      border: none;
       color: var(--accent-cyan);
-      border: 1px solid rgba(0, 200, 255, 0.3);
-      font-size: 0.88rem;
       font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 10px;
+      font-size: 0.9rem;
       cursor: pointer;
+      padding: 0;
       transition: var(--transition-smooth);
     }
 
     #ambitn-gallery-root .album-btn-view:hover {
-      background: var(--accent-cyan);
-      color: #080F1E;
-      box-shadow: 0 0 16px var(--accent-cyan-glow);
+      gap: 10px;
+      color: #FFFFFF;
     }
 
     #ambitn-gallery-root .album-btn-drive {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--accent-gold);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      padding: 6px 12px;
       border-radius: 8px;
-      background: rgba(242, 181, 68, 0.08);
-      border: 1px solid rgba(242, 181, 68, 0.2);
+      text-decoration: none;
       transition: var(--transition-smooth);
     }
 
     #ambitn-gallery-root .album-btn-drive:hover {
-      background: rgba(242, 181, 68, 0.2);
-      color: #FFFFFF;
-      border-color: var(--accent-gold);
+      background: rgba(0, 200, 255, 0.1);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      transform: translateY(-1px);
     }
 
-    /* Empty state */
     #ambitn-gallery-root .gallery-empty-state {
-      text-align: center;
-      padding: 60px 20px;
       grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 24px;
       background: var(--surface-blue);
-      border: 1px dashed var(--surface-glass-border);
       border-radius: 20px;
+      border: 1px dashed var(--border-subtle);
     }
 
     #ambitn-gallery-root .empty-icon {
@@ -737,7 +786,7 @@
     }
 
     #ambitn-gallery-root .empty-title {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: #FFFFFF;
       margin-bottom: 8px;
@@ -746,7 +795,7 @@
     #ambitn-gallery-root .empty-desc {
       font-size: 0.95rem;
       color: var(--text-secondary);
-      max-width: 420px;
+      max-width: 480px;
       margin: 0 auto;
     }
 
@@ -755,14 +804,14 @@
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background: rgba(5, 10, 20, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(5, 10, 20, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       display: flex;
       flex-direction: column;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
       overflow-y: auto;
     }
 
@@ -775,14 +824,18 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(14, 24, 44, 0.95);
+      background: rgba(14, 24, 44, 0.96);
       border-bottom: 1px solid var(--surface-glass-border);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
       padding: 16px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+    }
+
+    #ambitn-gallery-root .album-modal-overlay.active .modal-sticky-header {
+      animation: headerSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     #ambitn-gallery-root .modal-header-left {
@@ -793,7 +846,7 @@
 
     #ambitn-gallery-root .modal-btn-back {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--border-subtle);
       color: #FFFFFF;
       width: 40px;
       height: 40px;
@@ -809,6 +862,8 @@
       background: var(--accent-cyan);
       color: #080F1E;
       border-color: var(--accent-cyan);
+      box-shadow: 0 0 16px var(--accent-cyan-glow);
+      transform: scale(1.08);
     }
 
     #ambitn-gallery-root .modal-title-stack {
@@ -823,9 +878,8 @@
     }
 
     #ambitn-gallery-root .modal-album-meta {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--accent-cyan);
-      font-weight: 500;
     }
 
     #ambitn-gallery-root .modal-header-actions {
@@ -852,6 +906,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     #ambitn-gallery-root .banner-info-text {
@@ -871,53 +926,50 @@
       line-height: 1.6;
     }
 
-    /* Masonry Grid */
+    /* Responsive Grid in Event Modal */
     #ambitn-gallery-root .masonry-gallery-grid {
-      column-count: 3;
-      column-gap: 20px;
-    }
-
-    @media (max-width: 1024px) {
-      #ambitn-gallery-root .masonry-gallery-grid { column-count: 2; }
-    }
-
-    @media (max-width: 640px) {
-      #ambitn-gallery-root .masonry-gallery-grid { column-count: 1; }
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+      width: 100%;
     }
 
     #ambitn-gallery-root .masonry-item {
-      break-inside: avoid;
-      margin-bottom: 20px;
+      aspect-ratio: 4 / 3;
       position: relative;
       border-radius: 14px;
       overflow: hidden;
       background: var(--surface-blue);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
-      transition: var(--transition-smooth);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      animation: photoCardEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     #ambitn-gallery-root .masonry-item:hover {
       border-color: var(--accent-cyan);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 200, 255, 0.2);
-      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 200, 255, 0.25);
+      transform: translateY(-6px);
     }
 
     #ambitn-gallery-root .masonry-item img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      background: #0d1628;
     }
 
     #ambitn-gallery-root .masonry-item:hover img {
-      transform: scale(1.04);
+      transform: scale(1.08);
     }
 
     #ambitn-gallery-root .masonry-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 40%, rgba(8, 15, 30, 0.88) 100%);
+      background: linear-gradient(180deg, transparent 40%, rgba(8, 15, 30, 0.9) 100%);
       opacity: 0;
       transition: opacity 0.3s ease;
       display: flex;
@@ -936,16 +988,23 @@
       font-weight: 500;
       color: #FFFFFF;
       line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      transform: translateY(8px);
+      transition: transform 0.3s ease;
+    }
+
+    #ambitn-gallery-root .masonry-item:hover .masonry-caption {
+      transform: translateY(0);
     }
 
     #ambitn-gallery-root .masonry-zoom-indicator {
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 32px;
-      height: 32px;
-      background: rgba(8, 15, 30, 0.8);
-      border: 1px solid rgba(0, 200, 255, 0.4);
+      width: 34px;
+      height: 34px;
+      background: rgba(8, 15, 30, 0.85);
+      border: 1px solid rgba(0, 200, 255, 0.5);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -953,515 +1012,671 @@
       color: var(--accent-cyan);
       opacity: 0;
       transform: scale(0.8);
-      transition: all 0.3s ease;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
     #ambitn-gallery-root .masonry-item:hover .masonry-zoom-indicator {
       opacity: 1;
-      transform: scale(1);
+      transform: scale(1.1) rotate(90deg);
     }
 
-    /* ---------------- SECTION 3: FULLSCREEN LIGHTBOX ---------------- */
+    /* ---------------- SECTION 3: FULLSCREEN CINEMATIC LIGHTBOX (DESKTOP + MOBILE) ---------------- */
     #ambitn-gallery-root .lightbox-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100000;
-      background: rgba(3, 7, 14, 0.98);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 100000 !important;
+      background: rgba(3, 7, 14, 0.96) !important;
+      backdrop-filter: blur(25px) !important;
+      -webkit-backdrop-filter: blur(25px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease !important;
+      overflow: hidden !important;
     }
 
     #ambitn-gallery-root .lightbox-modal.active {
-      opacity: 1;
-      visibility: visible;
+      opacity: 1 !important;
+      visibility: visible !important;
+      animation: lightboxFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+    }
+
+    /* Ambient dynamic glow behind photo */
+    #ambitn-gallery-root .lightbox-ambient-bg {
+      position: absolute !important;
+      inset: -50px !important;
+      background-size: cover !important;
+      background-position: center !important;
+      filter: blur(65px) brightness(0.24) saturate(1.5) !important;
+      transform: scale(1.15) !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+      opacity: 0.85 !important;
+      transition: background-image 0.4s ease, opacity 0.4s ease !important;
+    }
+
+    #ambitn-gallery-root .lightbox-backdrop-scrim {
+      position: absolute !important;
+      inset: 0 !important;
+      background: radial-gradient(circle at center, rgba(8, 15, 30, 0.35) 0%, rgba(3, 7, 14, 0.94) 85%) !important;
+      pointer-events: none !important;
+      z-index: 2 !important;
     }
 
     #ambitn-gallery-root .lightbox-top-bar {
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(180deg, rgba(8, 15, 30, 0.9) 0%, transparent 100%);
-      z-index: 10;
+      position: relative !important;
+      z-index: 10 !important;
+      padding: 18px 32px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      background: linear-gradient(180deg, rgba(8, 15, 30, 0.92) 0%, transparent 100%) !important;
+    }
+
+    #ambitn-gallery-root .lightbox-badge-info {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+
+    #ambitn-gallery-root .lightbox-pulse-dot {
+      width: 8px !important;
+      height: 8px !important;
+      background: var(--accent-cyan) !important;
+      border-radius: 50% !important;
+      box-shadow: 0 0 10px var(--accent-cyan) !important;
+      animation: pulseRadar 2s infinite ease-in-out !important;
     }
 
     #ambitn-gallery-root .lightbox-counter {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--accent-cyan);
-      background: rgba(0, 200, 255, 0.1);
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 200, 255, 0.25);
+      font-size: 0.9rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      color: var(--accent-cyan) !important;
+      background: rgba(0, 200, 255, 0.12) !important;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(0, 200, 255, 0.3) !important;
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.15) !important;
+    }
+
+    #ambitn-gallery-root .lightbox-hd-tag {
+      font-size: 0.75rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+      color: var(--accent-gold) !important;
+      background: rgba(242, 181, 68, 0.12) !important;
+      padding: 4px 10px !important;
+      border-radius: 6px !important;
+      border: 1px solid rgba(242, 181, 68, 0.25) !important;
     }
 
     #ambitn-gallery-root .lightbox-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
     }
 
     #ambitn-gallery-root .lightbox-control-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #FFFFFF;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: var(--transition-smooth);
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      backdrop-filter: blur(8px) !important;
     }
 
     #ambitn-gallery-root .lightbox-control-btn:hover {
-      background: var(--accent-cyan);
-      color: #080F1E;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 16px var(--accent-cyan-glow);
+      background: var(--accent-cyan) !important;
+      color: #080F1E !important;
+      border-color: var(--accent-cyan) !important;
+      box-shadow: 0 0 20px var(--accent-cyan-glow) !important;
+      transform: scale(1.08) !important;
+    }
+
+    #ambitn-gallery-root .lightbox-control-btn.close-btn:hover {
+      transform: scale(1.08) rotate(90deg) !important;
     }
 
     #ambitn-gallery-root .lightbox-main-stage {
-      flex-grow: 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 80px;
-      overflow: hidden;
+      flex: 1 1 auto !important;
+      position: relative !important;
+      z-index: 5 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 10px 80px !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    #ambitn-gallery-root .lightbox-stage-center {
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
     }
 
     #ambitn-gallery-root .lightbox-main-img {
-      max-width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 200, 255, 0.1);
-      transition: transform 0.3s ease, opacity 0.25s ease;
+      max-width: 90vw !important;
+      max-height: calc(100vh - 210px) !important;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain !important;
+      border-radius: 12px !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 200, 255, 0.16) !important;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      user-select: none !important;
+      border: 1px solid rgba(0, 200, 255, 0.18) !important;
+    }
+
+    #ambitn-gallery-root .lightbox-main-img.slide-next {
+      animation: photoSlideNext 0.28s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+    }
+
+    #ambitn-gallery-root .lightbox-main-img.slide-prev {
+      animation: photoSlidePrev 0.28s cubic-bezier(0.16, 1, 0.3, 1) both !important;
     }
 
     #ambitn-gallery-root .lightbox-nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 54px;
-      height: 54px;
-      background: rgba(17, 29, 53, 0.8);
-      border: 1px solid rgba(0, 200, 255, 0.3);
-      color: #FFFFFF;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: var(--transition-smooth);
-      z-index: 15;
+      position: absolute !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 54px !important;
+      height: 54px !important;
+      background: rgba(17, 29, 53, 0.85) !important;
+      border: 1px solid rgba(0, 200, 255, 0.35) !important;
+      color: #FFFFFF !important;
+      border-radius: 50% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      z-index: 15 !important;
+      backdrop-filter: blur(12px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
     }
 
     #ambitn-gallery-root .lightbox-nav-arrow:hover {
-      background: var(--accent-cyan);
-      color: #080F1E;
-      box-shadow: 0 0 24px var(--accent-cyan-glow);
-      transform: translateY(-50%) scale(1.08);
+      background: var(--accent-cyan) !important;
+      color: #080F1E !important;
+      border-color: var(--accent-cyan) !important;
+      box-shadow: 0 0 28px var(--accent-cyan-glow) !important;
+      transform: translateY(-50%) scale(1.12) !important;
     }
 
-    #ambitn-gallery-root .lightbox-nav-arrow.prev { left: 24px; }
-    #ambitn-gallery-root .lightbox-nav-arrow.next { right: 24px; }
+    #ambitn-gallery-root .lightbox-nav-arrow:active {
+      transform: translateY(-50%) scale(0.95) !important;
+    }
+
+    #ambitn-gallery-root .lightbox-nav-arrow.prev { left: 24px !important; }
+    #ambitn-gallery-root .lightbox-nav-arrow.next { right: 24px !important; }
 
     #ambitn-gallery-root .lightbox-bottom-bar {
-      padding: 16px 24px;
-      background: linear-gradient(0deg, rgba(8, 15, 30, 0.95) 0%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      z-index: 10;
+      position: relative !important;
+      z-index: 10 !important;
+      padding: 14px 24px 20px 24px !important;
+      background: linear-gradient(0deg, rgba(8, 15, 30, 0.96) 0%, transparent 100%) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 12px !important;
     }
 
     #ambitn-gallery-root .lightbox-caption {
-      font-size: 0.95rem;
-      color: #E2E8F0;
-      text-align: center;
-      max-width: 700px;
+      font-size: 0.95rem !important;
+      color: #E2E8F0 !important;
+      text-align: center !important;
+      max-width: 800px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.01em !important;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8) !important;
+      transition: opacity 0.25s ease !important;
+    }
+
+    #ambitn-gallery-root .lightbox-filmstrip-wrapper {
+      max-width: 900px !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      display: flex !important;
+      justify-content: center !important;
     }
 
     #ambitn-gallery-root .lightbox-filmstrip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      max-width: 100%;
-      padding: 6px 12px;
+      display: flex !important;
+      gap: 10px !important;
+      overflow-x: auto !important;
+      max-width: 100% !important;
+      padding: 6px 16px !important;
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(0, 200, 255, 0.25) transparent !important;
+      scroll-behavior: smooth !important;
     }
 
     #ambitn-gallery-root .filmstrip-thumb {
-      width: 52px;
-      height: 38px;
-      border-radius: 6px;
-      overflow: hidden;
-      opacity: 0.45;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
+      width: 58px !important;
+      height: 40px !important;
+      border-radius: 8px !important;
+      overflow: hidden !important;
+      opacity: 0.45 !important;
+      cursor: pointer !important;
+      border: 2px solid transparent !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      flex-shrink: 0 !important;
+      background: #0d1628 !important;
     }
 
     #ambitn-gallery-root .filmstrip-thumb:hover {
-      opacity: 0.85;
+      opacity: 0.9 !important;
+      transform: translateY(-2px) !important;
+      border-color: rgba(0, 200, 255, 0.4) !important;
     }
 
     #ambitn-gallery-root .filmstrip-thumb.active {
-      opacity: 1;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan-glow);
+      opacity: 1 !important;
+      border-color: var(--accent-cyan) !important;
+      box-shadow: 0 0 14px var(--accent-cyan-glow) !important;
+      transform: translateY(-2px) scale(1.06) !important;
     }
 
     #ambitn-gallery-root .filmstrip-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
     }
 
     
     /* ========================================================
-       MOBILE PHONE OPTIMIZATIONS (Smartphones 320px - 768px)
+       PREMIER WIX MOBILE RESPONSIVE SUITE (Screen widths 320px - 768px)
+       Properly scoped with #ambitn-gallery-root for 100% specificity
        ======================================================== */
+    @media (max-width: 1024px) {
+      #ambitn-gallery-root .gallery-shell {
+        padding: 28px 18px 60px 18px !important;
+      }
+      #ambitn-gallery-root .masonry-gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+        gap: 16px !important;
+      }
+      #ambitn-gallery-root .albums-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+        gap: 22px !important;
+      }
+    }
+
     @media (max-width: 768px) {
-      .main-wrapper {
-        padding: 16px 12px 60px 12px;
+      html, body {
+        overflow-x: hidden !important;
+        width: 100% !important;
       }
 
-      /* Hero Section Typography */
-      .hero-section {
-        padding: 20px 0 28px 0;
-      }
-      .hero-badge-strip {
-        font-size: 0.72rem;
-        padding: 5px 12px;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .hero-main-title {
-        font-size: clamp(2rem, 8.5vw, 3rem);
-        letter-spacing: -0.01em;
-        margin-bottom: 6px;
-      }
-      .hero-subtitle {
-        font-size: clamp(0.95rem, 4vw, 1.25rem);
-        margin-bottom: 10px;
-      }
-      .hero-description {
-        font-size: 0.88rem;
-        line-height: 1.45;
-        padding: 0 4px;
-        margin-bottom: 24px;
+      #ambitn-gallery-root {
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
       }
 
-      /* Hero Carousel (Sliding Window on Phones) */
-      .featured-hero-carousel {
-        min-height: 520px;
-        border-radius: 18px;
-        margin-bottom: 28px;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      }
-      .hero-slides-wrapper {
-        min-height: 520px;
-      }
-      .hero-slide-item {
-        min-height: 520px;
-      }
-      .hero-slide-content {
-        padding: 20px 16px 70px 16px;
-        gap: 10px;
-      }
-      .hero-meta-badges {
-        gap: 6px;
-      }
-      .hero-meta-badges .badge-pill {
-        font-size: 0.72rem;
-        padding: 4px 10px;
-      }
-      .hero-slide-title {
-        font-size: clamp(1.2rem, 4.5vw, 1.55rem);
-        line-height: 1.25;
-      }
-      .hero-slide-desc {
-        font-size: 0.85rem;
-        line-height: 1.45;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .hero-slide-actions {
-        flex-direction: column;
-        width: 100%;
-        gap: 8px;
-        margin-top: 4px;
-      }
-      .hero-slide-actions .btn-primary,
-      .hero-slide-actions .btn-secondary {
-        width: 100%;
-        justify-content: center;
-        padding: 11px 16px;
-        font-size: 0.88rem;
+      #ambitn-gallery-root .gallery-shell {
+        padding: 16px 12px 48px 12px !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
       }
 
-      /* Mobile Controls: Place Arrow Buttons in Top Right Corner */
-      .hero-nav-arrow {
-        width: 38px;
-        height: 38px;
-        top: 14px;
-        transform: none;
-        background: rgba(8, 15, 30, 0.8);
-        border: 1px solid rgba(0, 200, 255, 0.3);
+      /* Hero Section on Phones */
+      #ambitn-gallery-root .hero-section {
+        margin-bottom: 24px !important;
+        text-align: center !important;
       }
-      .hero-nav-arrow.prev {
-        left: auto;
-        right: 56px;
+      #ambitn-gallery-root .hero-badge-strip {
+        padding: 6px 14px !important;
+        font-size: 0.74rem !important;
+        margin-bottom: 12px !important;
       }
-      .hero-nav-arrow.next {
-        right: 12px;
+      #ambitn-gallery-root .hero-badge-text {
+        font-size: 0.74rem !important;
+        letter-spacing: 0.1em !important;
       }
-      .hero-carousel-pagination {
-        bottom: 14px;
-        right: 14px;
-        gap: 6px;
+      #ambitn-gallery-root .hero-main-title {
+        font-size: clamp(1.85rem, 8vw, 2.5rem) !important;
+        letter-spacing: -0.01em !important;
+        margin-bottom: 6px !important;
       }
-      .hero-pagination-dot {
-        width: 18px;
-        height: 5px;
+      #ambitn-gallery-root .hero-subtitle {
+        font-size: clamp(1.05rem, 4.2vw, 1.3rem) !important;
+        margin-bottom: 8px !important;
       }
-      .hero-pagination-dot.active {
-        width: 28px;
-      }
-      .hero-slide-counter-badge {
-        font-size: 0.75rem;
-        padding: 3px 8px;
+      #ambitn-gallery-root .hero-description {
+        font-size: 0.88rem !important;
+        line-height: 1.5 !important;
+        padding: 0 4px !important;
       }
 
-      /* Filter Toolbar - Smooth Horizontal Swipeable Tabs on Mobile */
-      .filter-toolbar {
-        top: 8px;
-        padding: 10px 12px;
-        border-radius: 14px;
-        gap: 10px;
-        margin-bottom: 24px;
+      /* Featured Hero Carousel on Phones */
+      #ambitn-gallery-root .featured-hero-carousel {
+        min-height: 490px !important;
+        border-radius: 18px !important;
+        margin-bottom: 28px !important;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6) !important;
       }
-      .filter-tabs-group {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        width: 100%;
-        padding-bottom: 2px;
+      #ambitn-gallery-root .hero-slides-wrapper,
+      #ambitn-gallery-root .hero-slide-item {
+        min-height: 490px !important;
       }
-      .filter-tabs-group::-webkit-scrollbar {
-        display: none;
+      #ambitn-gallery-root .hero-slide-bg-img {
+        object-position: center 25% !important;
       }
-      .filter-tab-btn {
-        white-space: nowrap;
-        flex-shrink: 0;
-        font-size: 0.82rem;
-        padding: 6px 14px;
+      #ambitn-gallery-root .hero-slide-content {
+        padding: 20px 16px 24px 16px !important;
+        width: 100% !important;
       }
-      .filter-inputs-group {
-        display: flex;
-        width: 100%;
-        gap: 8px;
+      #ambitn-gallery-root .hero-meta-badges {
+        gap: 6px !important;
+        margin-bottom: 10px !important;
       }
-      .search-box-wrapper {
-        flex: 1;
-        min-width: 0;
+      #ambitn-gallery-root .badge-pill {
+        font-size: 0.7rem !important;
+        padding: 4px 9px !important;
       }
-      .search-input {
-        height: 38px;
-        font-size: 0.85rem;
-        padding-left: 36px;
+      #ambitn-gallery-root .hero-slide-title {
+        font-size: clamp(1.25rem, 4.8vw, 1.6rem) !important;
+        line-height: 1.25 !important;
+        margin-bottom: 8px !important;
       }
-      .search-icon {
-        left: 10px;
-        width: 15px;
-        height: 15px;
+      #ambitn-gallery-root .hero-slide-desc {
+        font-size: 0.84rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 16px !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
       }
-      .year-select {
-        flex-shrink: 0;
-        height: 38px;
-        font-size: 0.82rem;
-        padding: 0 24px 0 10px;
-        min-width: 95px;
+      #ambitn-gallery-root .hero-slide-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        width: 100% !important;
       }
-
-      /* Albums Grid on Phone */
-      .albums-section-header {
-        margin-bottom: 16px;
-      }
-      .section-heading {
-        font-size: 1.4rem;
-      }
-      .results-count {
-        font-size: 0.8rem;
-      }
-      .albums-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-      .album-card {
-        border-radius: 16px;
-      }
-      .album-card-cover {
-        height: 200px;
-      }
-      .album-card-body {
-        padding: 16px 14px;
-      }
-      .album-card-title {
-        font-size: 1.15rem;
-        line-height: 1.3;
-      }
-      .album-card-desc {
-        font-size: 0.84rem;
-        line-height: 1.45;
-        margin-bottom: 14px;
-      }
-      .album-card-footer {
-        padding-top: 12px;
-      }
-      .album-btn-view {
-        padding: 8px 14px;
-        font-size: 0.82rem;
-      }
-      .album-btn-drive {
-        padding: 8px 12px;
-        font-size: 0.82rem;
+      #ambitn-gallery-root .btn-primary, 
+      #ambitn-gallery-root .btn-secondary {
+        padding: 10px 14px !important;
+        font-size: 0.84rem !important;
+        flex: 1 !important;
+        justify-content: center !important;
+        border-radius: 10px !important;
       }
 
-      /* Modal Album Viewer on Phone */
-      .modal-sticky-header {
-        padding: 10px 12px;
-        gap: 8px;
+      #ambitn-gallery-root .carousel-nav-btn {
+        width: 38px !important;
+        height: 38px !important;
+        top: 24px !important;
+        transform: none !important;
+        background: rgba(8, 15, 30, 0.75) !important;
       }
-      .modal-album-title {
-        font-size: 0.95rem;
-        max-width: 160px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      #ambitn-gallery-root .carousel-nav-btn.prev { left: 14px !important; }
+      #ambitn-gallery-root .carousel-nav-btn.next { right: 14px !important; }
+
+      #ambitn-gallery-root .hero-carousel-pagination {
+        bottom: 14px !important;
+        right: 14px !important;
+        padding: 5px 10px !important;
       }
-      .modal-album-meta {
-        font-size: 0.72rem;
+      #ambitn-gallery-root .hero-pagination-dot {
+        width: 7px !important;
+        height: 7px !important;
       }
-      .modal-btn-back {
-        padding: 6px 10px;
-        font-size: 0.8rem;
+      #ambitn-gallery-root .hero-pagination-dot.active {
+        width: 18px !important;
       }
-      .modal-btn-back span {
-        display: none;
-      }
-      .modal-body-container {
-        padding: 14px 10px 50px 10px;
-      }
-      .modal-banner-info {
-        padding: 14px;
-        border-radius: 14px;
-        margin-bottom: 16px;
-      }
-      .modal-banner-title {
-        font-size: 1.15rem;
-      }
-      .modal-banner-desc {
-        font-size: 0.82rem;
-      }
-      .modal-banner-meta-grid {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-      .masonry-gallery-grid {
-        column-count: 2;
-        column-gap: 8px;
-      }
-      .masonry-item {
-        margin-bottom: 8px;
-        border-radius: 8px;
-      }
-      .masonry-caption {
-        font-size: 0.72rem;
-        padding: 6px 8px;
+      #ambitn-gallery-root .hero-slide-counter-badge {
+        font-size: 0.72rem !important;
+        margin-left: 4px !important;
       }
 
-      /* Lightbox on Phone */
-      .lightbox-top-bar {
-        padding: 10px 12px;
+      /* Filter Toolbar on Phones */
+      #ambitn-gallery-root .filter-toolbar {
+        padding: 12px 14px !important;
+        margin-bottom: 24px !important;
+        border-radius: 14px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
       }
-      .lightbox-counter {
-        font-size: 0.78rem;
-        padding: 3px 8px;
+      #ambitn-gallery-root .filter-tabs-group {
+        display: flex !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 6px !important;
+        width: 100% !important;
+        padding-bottom: 4px !important;
+        scrollbar-width: none !important;
       }
-      .lightbox-btn-icon {
-        width: 36px;
-        height: 36px;
+      #ambitn-gallery-root .filter-tabs-group::-webkit-scrollbar {
+        display: none !important;
       }
-      .lightbox-main-stage {
-        padding: 6px 8px;
+      #ambitn-gallery-root .filter-tab-btn {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+        border-radius: 8px !important;
       }
-      .lightbox-img {
-        max-height: 68vh;
-        max-width: 96vw;
-        border-radius: 8px;
+      #ambitn-gallery-root .filter-inputs-group {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 8px !important;
+        width: 100% !important;
       }
-      .lightbox-caption-bar {
-        padding: 8px 12px;
+      #ambitn-gallery-root .search-box-wrapper {
+        flex: 1 !important;
       }
-      .lightbox-caption {
-        font-size: 0.8rem;
-        line-height: 1.35;
+      #ambitn-gallery-root .search-input {
+        width: 100% !important;
+        font-size: 0.84rem !important;
+        padding: 8px 10px 8px 34px !important;
       }
-      .lightbox-nav-arrow {
-        width: 38px;
-        height: 38px;
-        background: rgba(8, 15, 30, 0.75);
+      #ambitn-gallery-root .search-input:focus {
+        width: 100% !important;
       }
-      .lightbox-nav-arrow.prev { left: 6px; }
-      .lightbox-nav-arrow.next { right: 6px; }
-      .lightbox-filmstrip {
-        display: none;
+      #ambitn-gallery-root .search-icon {
+        left: 10px !important;
+        width: 14px !important;
+        height: 14px !important;
+      }
+      #ambitn-gallery-root .year-select {
+        flex-shrink: 0 !important;
+        font-size: 0.84rem !important;
+        padding: 8px 12px !important;
+      }
+
+      /* Albums Grid on Phones */
+      #ambitn-gallery-root .albums-section {
+        margin-bottom: 36px !important;
+      }
+      #ambitn-gallery-root .albums-section-header {
+        margin-bottom: 18px !important;
+      }
+      #ambitn-gallery-root .section-heading {
+        font-size: 1.3rem !important;
+      }
+      #ambitn-gallery-root .albums-count-badge {
+        font-size: 0.75rem !important;
+        padding: 3px 9px !important;
+      }
+      #ambitn-gallery-root .albums-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+      }
+      #ambitn-gallery-root .album-card-cover {
+        height: 200px !important;
+      }
+      #ambitn-gallery-root .album-card-body {
+        padding: 18px !important;
+      }
+      #ambitn-gallery-root .album-card-title {
+        font-size: 1.15rem !important;
+      }
+      #ambitn-gallery-root .album-card-desc {
+        font-size: 0.86rem !important;
+        margin-bottom: 14px !important;
+      }
+
+      /* Album Modal on Phones */
+      #ambitn-gallery-root .modal-sticky-header {
+        padding: 12px 14px !important;
+      }
+      #ambitn-gallery-root .modal-btn-back {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      #ambitn-gallery-root .modal-album-title {
+        font-size: 1.05rem !important;
+        max-width: 170px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      #ambitn-gallery-root .modal-album-meta {
+        font-size: 0.72rem !important;
+      }
+      #ambitn-gallery-root .album-btn-drive {
+        padding: 6px 10px !important;
+        font-size: 0.75rem !important;
+      }
+      #ambitn-gallery-root .modal-body-container {
+        padding: 14px 10px 48px 10px !important;
+      }
+      #ambitn-gallery-root .modal-banner-info {
+        padding: 14px !important;
+        border-radius: 12px !important;
+        margin-bottom: 16px !important;
+      }
+      #ambitn-gallery-root .banner-info-title {
+        font-size: 1rem !important;
+      }
+      #ambitn-gallery-root .banner-info-desc {
+        font-size: 0.84rem !important;
+        line-height: 1.45 !important;
+      }
+
+      /* Perfect 2-column Masonry on Mobile Phones */
+      #ambitn-gallery-root .masonry-gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      #ambitn-gallery-root .masonry-item {
+        border-radius: 10px !important;
+        aspect-ratio: 4 / 3 !important;
+      }
+      #ambitn-gallery-root .masonry-caption {
+        font-size: 0.74rem !important;
+        line-height: 1.25 !important;
+        padding: 0 !important;
+      }
+      #ambitn-gallery-root .masonry-overlay {
+        padding: 8px 10px !important;
+      }
+      #ambitn-gallery-root .masonry-zoom-indicator {
+        top: 6px !important;
+        right: 6px !important;
+        width: 26px !important;
+        height: 26px !important;
+      }
+      #ambitn-gallery-root .masonry-zoom-indicator svg {
+        width: 13px !important;
+        height: 13px !important;
+      }
+
+      /* Lightbox Modal on Phones */
+      #ambitn-gallery-root .lightbox-top-bar {
+        padding: 10px 14px !important;
+      }
+      #ambitn-gallery-root .lightbox-counter {
+        font-size: 0.78rem !important;
+        padding: 4px 10px !important;
+      }
+      #ambitn-gallery-root .lightbox-hd-tag {
+        font-size: 0.68rem !important;
+        padding: 2px 7px !important;
+      }
+      #ambitn-gallery-root .lightbox-control-btn {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      #ambitn-gallery-root .lightbox-main-stage {
+        padding: 8px 12px !important;
+      }
+      #ambitn-gallery-root .lightbox-main-img {
+        max-height: 70vh !important;
+        max-width: 96vw !important;
+        border-radius: 8px !important;
+      }
+      #ambitn-gallery-root .lightbox-nav-arrow {
+        width: 40px !important;
+        height: 40px !important;
+        background: rgba(8, 15, 30, 0.75) !important;
+      }
+      #ambitn-gallery-root .lightbox-nav-arrow.prev { left: 6px !important; }
+      #ambitn-gallery-root .lightbox-nav-arrow.next { right: 6px !important; }
+      #ambitn-gallery-root .lightbox-bottom-bar {
+        padding: 8px 12px 14px 12px !important;
+      }
+      #ambitn-gallery-root .lightbox-caption {
+        font-size: 0.8rem !important;
+        line-height: 1.35 !important;
+        -webkit-line-clamp: 2 !important;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+      }
+      #ambitn-gallery-root .lightbox-filmstrip-wrapper {
+        display: none !important;
       }
     }
 
     @media (max-width: 400px) {
-      .masonry-gallery-grid {
-        column-count: 1;
+      #ambitn-gallery-root .featured-hero-carousel,
+      #ambitn-gallery-root .hero-slides-wrapper,
+      #ambitn-gallery-root .hero-slide-item {
+        min-height: 510px !important;
       }
-      .hero-slide-title {
-        font-size: 1.18rem;
+      #ambitn-gallery-root .hero-slide-title {
+        font-size: 1.2rem !important;
       }
-      .featured-hero-carousel {
-        min-height: 540px;
-      }
-      .hero-slides-wrapper, .hero-slide-item {
-        min-height: 540px;
+      #ambitn-gallery-root .masonry-gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
       }
     }
 
   </style>
+</head>
+<body>
 
-  <!-- MAIN GALLERY WRAPPER -->
-  <div class="gallery-shell">
+  <!-- SCOPED GALLERY ROOT -->
+  <div id="ambitn-gallery-root">
+    <div class="gallery-shell">
     
     <!-- SECTION 1: CINEMATIC HERO -->
     <header class="hero-section">
       <div class="hero-badge-strip">
         <span class="hero-pulse-dot"></span>
-        <span class="hero-badge-text">Association of Medical Biochemists of India &bull; Tamil Nadu Chapter</span>
+        <span class="hero-badge-text">AMBI TAMIL NADU</span>
       </div>
 
       <div class="hero-title-group">
@@ -1584,45 +1799,59 @@
 
   <!-- SECTION 3: FULLSCREEN CINEMATIC LIGHTBOX -->
   <div class="lightbox-modal" id="cinematic-lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <!-- Dynamic Ambient Backdrop Glow -->
+    <div class="lightbox-ambient-bg" id="lightbox-ambient-bg"></div>
+    <div class="lightbox-backdrop-scrim"></div>
+
     <div class="lightbox-top-bar">
-      <div class="lightbox-counter" id="lightbox-counter">1 / 14</div>
+      <div class="lightbox-badge-info">
+        <span class="lightbox-pulse-dot"></span>
+        <span class="lightbox-counter" id="lightbox-counter">1 / 14</span>
+        <span class="lightbox-hd-tag">HD Photograph</span>
+      </div>
       <div class="lightbox-actions">
-        <a id="lightbox-download-link" class="lightbox-control-btn" href="#" target="_blank" download title="Open Original High-Res">
+        <a id="lightbox-download-link" class="lightbox-control-btn" href="#" target="_blank" download title="Open / Download Original High-Res">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         </a>
-        <button class="lightbox-control-btn" onclick="ambitnCloseLightbox()" title="Close (Esc)">
+        <button class="lightbox-control-btn close-btn" onclick="ambitnCloseLightbox()" title="Close (Esc)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
     </div>
 
     <div class="lightbox-main-stage">
-      <button class="lightbox-nav-arrow prev" onclick="ambitnPrevPhoto()" aria-label="Previous photograph">
+      <button class="lightbox-nav-arrow prev" onclick="ambitnPrevPhoto(event)" aria-label="Previous photograph">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
       </button>
 
-      <img id="lightbox-img" class="lightbox-main-img" src="" alt="Full view" loading="eager">
+      <div class="lightbox-stage-center">
+        <img id="lightbox-img" class="lightbox-main-img" src="" alt="Full view" loading="eager">
+      </div>
 
-      <button class="lightbox-nav-arrow next" onclick="ambitnNextPhoto()" aria-label="Next photograph">
+      <button class="lightbox-nav-arrow next" onclick="ambitnNextPhoto(event)" aria-label="Next photograph">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
       </button>
     </div>
 
     <div class="lightbox-bottom-bar">
       <div class="lightbox-caption" id="lightbox-caption">Pedigree 2025</div>
-      <div class="lightbox-filmstrip" id="lightbox-filmstrip">
-        <!-- Rendered dynamically -->
+      <div class="lightbox-filmstrip-wrapper">
+        <div class="lightbox-filmstrip" id="lightbox-filmstrip">
+          <!-- Rendered dynamically -->
+        </div>
       </div>
     </div>
   </div>
 
   <!-- SCRIPT: CORE GALLERY LOGIC -->
+  </div>
+
   <script>
     (function() {
       // MASTER DATA
       const galleryData = {
   "site": {
-    "name": "AMBI Tamil Nadu Chapter",
+    "name": "AMBI TAMIL NADU",
     "tagline": "Association of Medical Biochemists of India",
     "title": "Event Gallery",
     "subtitle": "Moments. Memories. Milestones.",
@@ -1642,6 +1871,285 @@
   ],
   "albums": [
     {
+      "id": "biomatrix-2026",
+      "title": "BIOMATRIX '26: Connecting the Molecular Dots",
+      "shortTitle": "BIOMATRIX '26",
+      "year": 2026,
+      "category": "Academic Events",
+      "categoryLabel": "State Level CME",
+      "date": "26th November 2026",
+      "location": "Auditorium, Government Medical College, Karur",
+      "organizer": "Department of Biochemistry, Government Medical College, Karur",
+      "description": "State-level CME on 'BIOMATRIX '26 \u2013 Connecting the Molecular Dots', presented by the Department of Biochemistry, Government Medical College, Karur in association with AMBI TN. Presided by Dean Prof. Dr. M. Bharathi Mohan, Organising Chairman Prof. Dr. N. Santhi (HOD, Biochemistry) and Organising Secretary Dr. R. Kalaiselvi. Accredited with 2 TNMC Credit Hours & 5 TN Dr. M.G.R. Medical University Credit Points.",
+      "coverImage": "https://files.catbox.moe/ke3050.jpg",
+      "driveUrl": "https://www.ambitn.org",
+      "badge": "State Level CME",
+      "photoCount": 9,
+      "photos": [
+        {
+          "id": "biomatrix-2026-p01",
+          "title": "Grand Faculty & Organizing Committee Group Photograph",
+          "caption": "Grand Faculty, Dignitaries & Organizing Committee Commemorative Group Photograph \u2013 BIOMATRIX '26, Government Medical College, Karur",
+          "url": "https://files.catbox.moe/ke3050.jpg",
+          "thumb": "https://files.catbox.moe/zl69nd.jpg",
+          "width": 1500,
+          "height": 500
+        },
+        {
+          "id": "biomatrix-2026-p02",
+          "title": "Inaugural Ceremony & Dignitaries on Dais",
+          "caption": "Inaugural Ceremony & Dignitaries on Dais \u2013 Department of Biochemistry, Government Medical College, Karur",
+          "url": "https://files.catbox.moe/77pza8.jpg",
+          "thumb": "https://files.catbox.moe/c58jhu.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "id": "biomatrix-2026-p03",
+          "title": "Welcome Address by Organizing Chairman Prof. Dr. N. Santhi",
+          "caption": "Welcome Address & Presidential Remarks by Organizing Chairman Prof. Dr. N. Santhi (HOD, Biochemistry)",
+          "url": "https://files.catbox.moe/341lnq.jpg",
+          "thumb": "https://files.catbox.moe/rlflo4.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "id": "biomatrix-2026-p04",
+          "title": "Keynote Address on Molecular Diagnostics",
+          "caption": "Keynote Lecture on Connecting the Molecular Dots in Clinical Laboratory Medicine",
+          "url": "https://files.catbox.moe/st02mk.jpg",
+          "thumb": "https://files.catbox.moe/ft8iix.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "id": "biomatrix-2026-p05",
+          "title": "Scientific Lecture on Precision Medicine & Biomarkers",
+          "caption": "Scientific Session on Precision Diagnostics, Therapeutic Drug Monitoring & Genomic Biomarkers",
+          "url": "https://files.catbox.moe/mnvrz1.jpg",
+          "thumb": "https://files.catbox.moe/fo0m0n.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "id": "biomatrix-2026-p06",
+          "title": "Organizing Secretary Address & Academic Presentation",
+          "caption": "Organizing Secretary Dr. R. Kalaiselvi presenting Academic Highlights & Symposium Objectives",
+          "url": "https://files.catbox.moe/wriuoc.jpg",
+          "thumb": "https://files.catbox.moe/0jnewz.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "id": "biomatrix-2026-p07",
+          "title": "Plenary Discussion & Valedictory Remarks",
+          "caption": "Faculty Plenary Address, Interactive Academic Exchange with Postgraduates & Concluding Remarks",
+          "url": "https://files.catbox.moe/1unqse.jpg",
+          "thumb": "https://files.catbox.moe/l8fq39.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "id": "biomatrix-2026-p08",
+          "title": "Official CME Poster \u2013 BIOMATRIX '26",
+          "caption": "Official State-Level CME Poster \u2013 BIOMATRIX '26: Connecting the Molecular Dots (Accredited with 2 TNMC Credit Hours & 5 TN Dr. M.G.R. Medical University Credit Points)",
+          "url": "https://files.catbox.moe/9at26a.jpg",
+          "thumb": "https://files.catbox.moe/m6h8qe.jpg",
+          "width": 399,
+          "height": 562
+        },
+        {
+          "id": "biomatrix-2026-p09",
+          "title": "Complete Conference Highlights & Composite Photographic Reel",
+          "caption": "Comprehensive Photographic Montage Reel \u2013 Highlights of BIOMATRIX '26, Government Medical College, Karur",
+          "url": "https://files.catbox.moe/45rhva.jpg",
+          "thumb": "https://files.catbox.moe/wbj00b.jpg",
+          "width": 1024,
+          "height": 1016
+        }
+      ]
+    },
+    {
+      "id": "poct-decoded-2026",
+      "title": "POCT Decoded: State Level CME & Workshop on Point-of-Care Testing",
+      "shortTitle": "POCT Decoded 2026",
+      "year": 2026,
+      "category": "Workshops",
+      "categoryLabel": "State Level Workshop",
+      "date": "13th November 2026",
+      "location": "Tirunelveli Medical College, Tirunelveli",
+      "organizer": "Department of Biochemistry, Tirunelveli Medical College",
+      "description": "A premier State Level CME and Hands-on Workshop on Point-of-Care Testing (POCT Decoded) hosted at Tirunelveli Medical College by the Department of Biochemistry in association with AMBI Tamil Nadu Chapter. Covering clinical diagnostics, emergency biomarkers, device calibration, and laboratory quality control.",
+      "coverImage": "https://files.catbox.moe/e803n7.jpg",
+      "driveUrl": "https://www.ambitn.org",
+      "badge": "State Level Workshop",
+      "photoCount": 18,
+      "photos": [
+        {
+          "id": "poct-decoded-2026-p01",
+          "title": "Inaugural Ceremony & Dignitary Welcome",
+          "caption": "Inaugural Ceremony & Welcome of Distinguished Dignitaries \u2013 POCT Decoded 2026, Tirunelveli Medical College",
+          "url": "https://files.catbox.moe/2waea1.jpg",
+          "thumb": "https://files.catbox.moe/y4ih7n.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p02",
+          "title": "Keynote Address on Point-of-Care Testing (POCT)",
+          "caption": "Keynote Address on the Evolution & Clinical Significance of Point-of-Care Testing",
+          "url": "https://files.catbox.moe/39x2tn.jpg",
+          "thumb": "https://files.catbox.moe/1i81d4.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p03",
+          "title": "Plenary Lecture on Emergency Diagnostics & Rapid Biomarkers",
+          "caption": "Plenary Lecture on Emergency Diagnostics, Critical Biomarkers, and Rapid Clinical Decision Making",
+          "url": "https://files.catbox.moe/fx82z6.jpg",
+          "thumb": "https://files.catbox.moe/ezu2d4.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p04",
+          "title": "Ceremonial Lamp Lighting & Inauguration",
+          "caption": "Ceremonial Kuthuvilakku Lamp Lighting by Faculty Dignitaries & Organizers",
+          "url": "https://files.catbox.moe/fdluxi.jpg",
+          "thumb": "https://files.catbox.moe/mxj41p.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p05",
+          "title": "Faculty Academic Deliberations on Diagnostic Accuracy",
+          "caption": "Faculty Academic Session on Improving Turnaround Time and Diagnostic Accuracy in Critical Care",
+          "url": "https://files.catbox.moe/64w26y.jpg",
+          "thumb": "https://files.catbox.moe/o6hl7z.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p06",
+          "title": "Workshop Dais Banner & Scientific Theme Display",
+          "caption": "POCT Decoded 2026 Official Scientific Theme & Stage Banner \u2013 Tirunelveli Medical College",
+          "url": "https://files.catbox.moe/w2o8zd.jpg",
+          "thumb": "https://files.catbox.moe/ukoigm.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p07",
+          "title": "Dignitaries on Stage & Inaugural Dais",
+          "caption": "Dignitaries and Department Leadership on Dais during the Inaugural Session",
+          "url": "https://files.catbox.moe/zqlrxs.jpg",
+          "thumb": "https://files.catbox.moe/zmkq5c.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p08",
+          "title": "Technical Symposium on Blood Gas & Glucometer Quality Control",
+          "caption": "Technical Symposium on Arterial Blood Gas (ABG) and Rapid Glucometer Quality Standards",
+          "url": "https://files.catbox.moe/2eh6f9.jpg",
+          "thumb": "https://files.catbox.moe/o4ahz5.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p09",
+          "title": "Delegates Assembly & Conference Hall Panorama",
+          "caption": "Academic Delegates, Clinicians, and Postgraduates Assembled in the Conference Auditorium",
+          "url": "https://files.catbox.moe/vkl9u2.jpg",
+          "thumb": "https://files.catbox.moe/pglwxq.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p10",
+          "title": "Interactive Scientific Discussion & Delegate Q&A",
+          "caption": "Interactive Question & Answer Session on Pre-analytical Variables in POCT",
+          "url": "https://files.catbox.moe/djlbpu.jpg",
+          "thumb": "https://files.catbox.moe/2wlctm.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p11",
+          "title": "Hands-on Practical Training Session on POCT Analyzers",
+          "caption": "Hands-on Workshop Demonstration & Device Calibration Practical Session",
+          "url": "https://files.catbox.moe/rskz89.jpg",
+          "thumb": "https://files.catbox.moe/4rsfpo.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p12",
+          "title": "Internal Quality Control & Device Verification Protocol",
+          "caption": "Demonstration of IQC Validation Protocols, Proficiency Testing, and Error Reduction",
+          "url": "https://files.catbox.moe/20blh7.jpg",
+          "thumb": "https://files.catbox.moe/4fz8ta.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p13",
+          "title": "Commendation & Certificate Distribution",
+          "caption": "Certificate Distribution Ceremony for Participating Delegates & Workshop Fellows",
+          "url": "https://files.catbox.moe/pcr8u1.jpg",
+          "thumb": "https://files.catbox.moe/w37w51.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p14",
+          "title": "Diagnostic Guidelines & Workshop Key Takeaways",
+          "caption": "Summary of Clinical Diagnostic Guidelines & Best Practice Protocols in POCT",
+          "url": "https://files.catbox.moe/xgjy85.jpg",
+          "thumb": "https://files.catbox.moe/6rit1b.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p15",
+          "title": "Grand Valedictory Delegation & Faculty Group Photograph",
+          "caption": "Grand Valedictory Group Photograph \u2013 Delegates, Faculty & Organizing Leadership, Tirunelveli Medical College",
+          "url": "https://files.catbox.moe/e803n7.jpg",
+          "thumb": "https://files.catbox.moe/wk3wj1.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p16",
+          "title": "Closing Remarks & Vote of Thanks",
+          "caption": "Formal Vote of Thanks and Concluding Address by the Organizing Committee",
+          "url": "https://files.catbox.moe/dzn90c.jpg",
+          "thumb": "https://files.catbox.moe/3pgjzh.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p17",
+          "title": "Department of Biochemistry Organizing Team",
+          "caption": "Department of Biochemistry Organizing Team & Faculty Members Portrait",
+          "url": "https://files.catbox.moe/8c2j7a.jpg",
+          "thumb": "https://files.catbox.moe/gzby9g.jpg",
+          "width": 1600,
+          "height": 1066
+        },
+        {
+          "id": "poct-decoded-2026-p18",
+          "title": "Executive Council & Organizing Committee Commemorative Portrait",
+          "caption": "Commemorative Group Portrait of Executive Council and Organizing Leadership \u2013 POCT Decoded 2026",
+          "url": "https://files.catbox.moe/43kfoi.jpg",
+          "thumb": "https://files.catbox.moe/vkcf1j.jpg",
+          "width": 1600,
+          "height": 1066
+        }
+      ]
+    },
+    {
       "id": "tambicon-2026",
       "title": "3rd TN State AMBI Conference (TAMBICON 2026)",
       "shortTitle": "TAMBICON 2026",
@@ -1652,7 +2160,7 @@
       "location": "Madras Medical College, Chennai",
       "organizer": "Institute of Biochemistry",
       "description": "The 3rd Tamil Nadu State AMBI Conference (TAMBICON 2026) hosted at Madras Medical College, Chennai by the Institute of Biochemistry. Highlighting advanced symposiums on LCMS, ABG, ISO Certification, and Artificial Intelligence.",
-      "coverImage": "assets/tambicon-2026/tambicon-2026-01.jpeg",
+      "coverImage": "https://files.catbox.moe/09nax1.jpeg",
       "driveUrl": "https://www.ambitn.org",
       "badge": "State Conference",
       "photoCount": 18,
@@ -1661,8 +2169,8 @@
           "id": "tambicon-2026-p01",
           "title": "Inaugural Ceremony & Dignitaries on Stage",
           "caption": "Inaugural Ceremony & Dignitaries on Stage \u2013 TAMBICON 2026, Madras Medical College",
-          "url": "assets/tambicon-2026/tambicon-2026-01.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-01.jpeg",
+          "url": "https://files.catbox.moe/09nax1.jpeg",
+          "thumb": "https://files.catbox.moe/09nax1.jpeg",
           "width": 1600,
           "height": 1200
         },
@@ -1670,8 +2178,8 @@
           "id": "tambicon-2026-p02",
           "title": "Keynote Address & Academic Session on Clinical Biomarkers",
           "caption": "Keynote Address & Academic Session on Clinical Biomarkers \u2013 Institute of Biochemistry",
-          "url": "assets/tambicon-2026/tambicon-2026-02.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-02.jpeg",
+          "url": "https://files.catbox.moe/fgafkt.jpeg",
+          "thumb": "https://files.catbox.moe/fgafkt.jpeg",
           "width": 1600,
           "height": 1200
         },
@@ -1679,8 +2187,8 @@
           "id": "tambicon-2026-p03",
           "title": "Technical Session on Liquid Chromatography",
           "caption": "Technical Session on Liquid Chromatography\u2013Mass Spectrometry (LCMS)",
-          "url": "assets/tambicon-2026/tambicon-2026-03.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-03.jpeg",
+          "url": "https://files.catbox.moe/s4xzd3.jpeg",
+          "thumb": "https://files.catbox.moe/s4xzd3.jpeg",
           "width": 1600,
           "height": 1200
         },
@@ -1688,8 +2196,8 @@
           "id": "tambicon-2026-p04",
           "title": "Hands-on Discussion on Arterial Blood Gas (ABG) Interpretation & Clinical Diagnostics",
           "caption": "Hands-on Discussion on Arterial Blood Gas (ABG) Interpretation & Clinical Diagnostics",
-          "url": "assets/tambicon-2026/tambicon-2026-04.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-04.jpeg",
+          "url": "https://files.catbox.moe/zmhzx2.jpeg",
+          "thumb": "https://files.catbox.moe/zmhzx2.jpeg",
           "width": 1600,
           "height": 1200
         },
@@ -1697,8 +2205,8 @@
           "id": "tambicon-2026-p05",
           "title": "Academic Delegate & Faculty Portrait",
           "caption": "Academic Delegate & Faculty Portrait \u2013 TAMBICON 2026",
-          "url": "assets/tambicon-2026/tambicon-2026-05.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-05.jpeg",
+          "url": "https://files.catbox.moe/bsab29.jpeg",
+          "thumb": "https://files.catbox.moe/bsab29.jpeg",
           "width": 689,
           "height": 1536
         },
@@ -1706,8 +2214,8 @@
           "id": "tambicon-2026-p06",
           "title": "Conference Stage Banner & Inaugural Dais",
           "caption": "Conference Stage Banner & Inaugural Dais \u2013 3rd TN State AMBI Conference",
-          "url": "assets/tambicon-2026/tambicon-2026-06.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-06.jpeg",
+          "url": "https://files.catbox.moe/lujtax.jpeg",
+          "thumb": "https://files.catbox.moe/lujtax.jpeg",
           "width": 1600,
           "height": 719
         },
@@ -1715,8 +2223,8 @@
           "id": "tambicon-2026-p07",
           "title": "Symposium on ISO Certification Standards in Clinical Biochemistry Laboratories",
           "caption": "Symposium on ISO Certification Standards in Clinical Biochemistry Laboratories",
-          "url": "assets/tambicon-2026/tambicon-2026-07.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-07.jpeg",
+          "url": "https://files.catbox.moe/lqjl4x.jpeg",
+          "thumb": "https://files.catbox.moe/lqjl4x.jpeg",
           "width": 1280,
           "height": 963
         },
@@ -1724,8 +2232,8 @@
           "id": "tambicon-2026-p08",
           "title": "Interactive Session on Artificial Intelligence (AI) in Diagnostic Medicine",
           "caption": "Interactive Session on Artificial Intelligence (AI) in Diagnostic Medicine",
-          "url": "assets/tambicon-2026/tambicon-2026-08.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-08.jpeg",
+          "url": "https://files.catbox.moe/lhtkdk.jpeg",
+          "thumb": "https://files.catbox.moe/lhtkdk.jpeg",
           "width": 1280,
           "height": 963
         },
@@ -1733,8 +2241,8 @@
           "id": "tambicon-2026-p09",
           "title": "Expert Panel Discussion on Quality Assurance & Laboratory Accreditation",
           "caption": "Expert Panel Discussion on Quality Assurance & Laboratory Accreditation",
-          "url": "assets/tambicon-2026/tambicon-2026-09.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-09.jpeg",
+          "url": "https://files.catbox.moe/ekaf2y.jpeg",
+          "thumb": "https://files.catbox.moe/ekaf2y.jpeg",
           "width": 1280,
           "height": 963
         },
@@ -1742,8 +2250,8 @@
           "id": "tambicon-2026-p10",
           "title": "Faculty & Organizing Committee Interaction during Plenary Lecture",
           "caption": "Faculty & Organizing Committee Interaction during Plenary Lecture",
-          "url": "assets/tambicon-2026/tambicon-2026-10.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-10.jpeg",
+          "url": "https://files.catbox.moe/o37dez.jpeg",
+          "thumb": "https://files.catbox.moe/o37dez.jpeg",
           "width": 1280,
           "height": 963
         },
@@ -1751,8 +2259,8 @@
           "id": "tambicon-2026-p11",
           "title": "Poster & Oral Presentations Session",
           "caption": "Poster & Oral Presentations Session \u2013 Medical Biochemistry Research",
-          "url": "assets/tambicon-2026/tambicon-2026-11.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-11.jpeg",
+          "url": "https://files.catbox.moe/onz1nb.jpeg",
+          "thumb": "https://files.catbox.moe/onz1nb.jpeg",
           "width": 1280,
           "height": 960
         },
@@ -1760,8 +2268,8 @@
           "id": "tambicon-2026-p12",
           "title": "Scientific Deliberations & Delegate Exchange",
           "caption": "Scientific Deliberations & Delegate Exchange \u2013 Institute of Biochemistry, MMC",
-          "url": "assets/tambicon-2026/tambicon-2026-12.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-12.jpeg",
+          "url": "https://files.catbox.moe/yupyhq.jpeg",
+          "thumb": "https://files.catbox.moe/yupyhq.jpeg",
           "width": 1280,
           "height": 960
         },
@@ -1769,8 +2277,8 @@
           "id": "tambicon-2026-p13",
           "title": "Distinguished Guest Felicitation & Honor Presentation",
           "caption": "Distinguished Guest Felicitation & Honor Presentation",
-          "url": "assets/tambicon-2026/tambicon-2026-13.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-13.jpeg",
+          "url": "https://files.catbox.moe/mysiao.jpeg",
+          "thumb": "https://files.catbox.moe/mysiao.jpeg",
           "width": 1280,
           "height": 720
         },
@@ -1778,8 +2286,8 @@
           "id": "tambicon-2026-p14",
           "title": "Hands-on Workshop & Technology Demonstration Session",
           "caption": "Hands-on Workshop & Technology Demonstration Session",
-          "url": "assets/tambicon-2026/tambicon-2026-14.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-14.jpeg",
+          "url": "https://files.catbox.moe/ekz2gx.jpeg",
+          "thumb": "https://files.catbox.moe/ekz2gx.jpeg",
           "width": 1280,
           "height": 960
         },
@@ -1787,8 +2295,8 @@
           "id": "tambicon-2026-p15",
           "title": "Faculty & Research Scholars Academic Discussion Group",
           "caption": "Faculty & Research Scholars Academic Discussion Group",
-          "url": "assets/tambicon-2026/tambicon-2026-15.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-15.jpeg",
+          "url": "https://files.catbox.moe/mp61e7.jpeg",
+          "thumb": "https://files.catbox.moe/mp61e7.jpeg",
           "width": 960,
           "height": 1280
         },
@@ -1796,8 +2304,8 @@
           "id": "tambicon-2026-p16",
           "title": "Valedictory Function & Conference Delegates Panorama",
           "caption": "Valedictory Function & Conference Delegates Panorama \u2013 MMC Chennai",
-          "url": "assets/tambicon-2026/tambicon-2026-16.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-16.jpeg",
+          "url": "https://files.catbox.moe/vk0tqf.jpeg",
+          "thumb": "https://files.catbox.moe/vk0tqf.jpeg",
           "width": 1280,
           "height": 578
         },
@@ -1805,8 +2313,8 @@
           "id": "tambicon-2026-p17",
           "title": "Award Distribution & Commendation Ceremony",
           "caption": "Award Distribution & Commendation Ceremony \u2013 TAMBICON 2026",
-          "url": "assets/tambicon-2026/tambicon-2026-17.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-17.jpeg",
+          "url": "https://files.catbox.moe/cko7ks.jpeg",
+          "thumb": "https://files.catbox.moe/cko7ks.jpeg",
           "width": 1280,
           "height": 960
         },
@@ -1814,8 +2322,8 @@
           "id": "tambicon-2026-p18",
           "title": "Organizing Team & Executive Council Group Photograph",
           "caption": "Organizing Team & Executive Council Group Photograph \u2013 AMBI TN Chapter",
-          "url": "assets/tambicon-2026/tambicon-2026-18.jpeg",
-          "thumb": "assets/tambicon-2026/tambicon-2026-18.jpeg",
+          "url": "https://files.catbox.moe/ji5oa5.jpeg",
+          "thumb": "https://files.catbox.moe/ji5oa5.jpeg",
           "width": 1280,
           "height": 960
         }
@@ -1832,201 +2340,201 @@
       "location": "Department of Biochemistry, Thanjavur Medical College",
       "organizer": "Department of Biochemistry, TMC & AMBI TN Chapter",
       "description": "CME-cum-hands-on workshop on \"Molecular Oncology \u2013 Translating Genomics into Clinical Medicine\" successfully conducted at the Department of Biochemistry, Thanjavur Medical College.",
-      "coverImage": "assets/molecular-oncology-2026/valedictory-delegates-group.jpg",
+      "coverImage": "https://files.catbox.moe/ey7mt7.jpg",
       "driveUrl": "https://drive.google.com/drive/folders/1izUIBqwPCqahDxVSKZdmlPk8nwkugz8g",
       "badge": "Hands-on CME",
       "photoCount": 32,
       "photos": [
         {
           "id": "mo-01",
-          "url": "./assets/molecular-oncology-2026/inauguration-lamp-lighting.jpg",
-          "thumb": "./assets/molecular-oncology-2026/inauguration-lamp-lighting.jpg",
+          "url": "https://files.catbox.moe/20l5g6.jpg",
+          "thumb": "https://files.catbox.moe/20l5g6.jpg",
           "caption": "Molecular Oncology Workshop \u2014 Inaugural Ceremony & Traditional Lamp Lighting by Faculty Dignitaries"
         },
         {
           "id": "mo-02",
-          "url": "./assets/molecular-oncology-2026/hands-on-lab-training.jpg",
-          "thumb": "./assets/molecular-oncology-2026/hands-on-lab-training.jpg",
+          "url": "https://files.catbox.moe/vom3uv.jpg",
+          "thumb": "https://files.catbox.moe/vom3uv.jpg",
           "caption": "Molecular Oncology Workshop \u2014 Hands-on Practical Training Session in Molecular Diagnostic Pipetting & Preparation"
         },
         {
           "id": "mo-03",
-          "url": "./assets/molecular-oncology-2026/molecular-lab-faculty.jpg",
-          "thumb": "./assets/molecular-oncology-2026/molecular-lab-faculty.jpg",
+          "url": "https://files.catbox.moe/1qbh86.jpg",
+          "thumb": "https://files.catbox.moe/1qbh86.jpg",
           "caption": "Molecular Oncology Workshop \u2014 Resource Persons, Faculty and Trainees at Advanced Biochemistry Research Laboratory"
         },
         {
           "id": "mo-04",
-          "url": "./assets/molecular-oncology-2026/organizing-committee.jpg",
-          "thumb": "./assets/molecular-oncology-2026/organizing-committee.jpg",
+          "url": "https://files.catbox.moe/9cgzhj.jpg",
+          "thumb": "https://files.catbox.moe/9cgzhj.jpg",
           "caption": "Molecular Oncology Workshop \u2014 Organizing Committee, Academic Faculty & Esteemed Dignitaries of Thanjavur Medical College"
         },
         {
           "id": "mo-05",
-          "url": "./assets/molecular-oncology-2026/valedictory-delegates-group.jpg",
-          "thumb": "./assets/molecular-oncology-2026/valedictory-delegates-group.jpg",
+          "url": "https://files.catbox.moe/ey7mt7.jpg",
+          "thumb": "https://files.catbox.moe/ey7mt7.jpg",
           "caption": "Molecular Oncology Workshop \u2014 Commemorative Valedictory Group Portrait with Workshop Delegates, Trainees and Faculty"
         },
         {
           "id": "mo-06",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-01.png",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-01.png",
+          "url": "https://files.catbox.moe/vktqz3.png",
+          "thumb": "https://files.catbox.moe/vktqz3.png",
           "caption": "Molecular Oncology Workshop \u2014 Interactive Molecular Diagnostics Lecture & Clinical Deliberation"
         },
         {
           "id": "mo-07",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-02.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-02.jpeg",
+          "url": "https://files.catbox.moe/31ft77.jpeg",
+          "thumb": "https://files.catbox.moe/31ft77.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Practical Hands-on Micropipetting & Sample Preparation Workshop"
         },
         {
           "id": "mo-08",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-03.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-03.jpeg",
+          "url": "https://files.catbox.moe/ywahyd.jpeg",
+          "thumb": "https://files.catbox.moe/ywahyd.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Resource Faculty Demonstration of Genomic Analysis Protocols"
         },
         {
           "id": "mo-09",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-04.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-04.jpeg",
+          "url": "https://files.catbox.moe/tw7fmi.jpeg",
+          "thumb": "https://files.catbox.moe/tw7fmi.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Postgraduate Trainees & Clinicians in Laboratory Practical Session"
         },
         {
           "id": "mo-10",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-05.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-05.jpeg",
+          "url": "https://files.catbox.moe/ltxo2s.jpeg",
+          "thumb": "https://files.catbox.moe/ltxo2s.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Scientific Discussion on Biomarkers & Targeted Oncology Therapeutics"
         },
         {
           "id": "mo-11",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-06.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-06.jpeg",
+          "url": "https://files.catbox.moe/tw7fmi.jpeg",
+          "thumb": "https://files.catbox.moe/tw7fmi.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Hands-on Gel Electrophoresis & PCR Workflow Demonstration"
         },
         {
           "id": "mo-12",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-07.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-07.jpeg",
+          "url": "https://files.catbox.moe/eao1gt.jpeg",
+          "thumb": "https://files.catbox.moe/eao1gt.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Delegate Discussion on Translating Genomics into Clinical Oncology"
         },
         {
           "id": "mo-13",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-08.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-08.jpeg",
+          "url": "https://files.catbox.moe/c881eg.jpeg",
+          "thumb": "https://files.catbox.moe/c881eg.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Laboratory Session on Nucleic Acid Extraction & Quantification"
         },
         {
           "id": "mo-14",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-09.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-09.jpeg",
+          "url": "https://files.catbox.moe/q9sv6j.jpeg",
+          "thumb": "https://files.catbox.moe/q9sv6j.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Faculty Mentorship & Practical Guidance for Research Scholars"
         },
         {
           "id": "mo-15",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-10.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-10.jpeg",
+          "url": "https://files.catbox.moe/uj4y1x.jpeg",
+          "thumb": "https://files.catbox.moe/uj4y1x.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Participants Engaging in Molecular Diagnostic Techniques"
         },
         {
           "id": "mo-16",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-11.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-11.jpeg",
+          "url": "https://files.catbox.moe/b80693.jpeg",
+          "thumb": "https://files.catbox.moe/b80693.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Interactive Question & Answer Session with Oncology Experts"
         },
         {
           "id": "mo-17",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-12.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-12.jpeg",
+          "url": "https://files.catbox.moe/9lsi9c.jpeg",
+          "thumb": "https://files.catbox.moe/9lsi9c.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Clinical Case Review & Genomic Interpretation Discussion"
         },
         {
           "id": "mo-18",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-13.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-13.jpeg",
+          "url": "https://files.catbox.moe/31ft77.jpeg",
+          "thumb": "https://files.catbox.moe/31ft77.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Advanced Diagnostic Instrumentation & Equipment Demonstration"
         },
         {
           "id": "mo-19",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-14.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-14.jpeg",
+          "url": "https://files.catbox.moe/07lqak.jpeg",
+          "thumb": "https://files.catbox.moe/07lqak.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Group Discussion on Molecular Oncology Protocols & Standards"
         },
         {
           "id": "mo-20",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-15.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-15.jpeg",
+          "url": "https://files.catbox.moe/6434p8.jpeg",
+          "thumb": "https://files.catbox.moe/6434p8.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Postgraduate Fellows Conducting Laboratory Experiments"
         },
         {
           "id": "mo-21",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-16.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-16.jpeg",
+          "url": "https://files.catbox.moe/qiv47i.jpeg",
+          "thumb": "https://files.catbox.moe/qiv47i.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Certificate Presentation & Participant Felicitation Ceremony"
         },
         {
           "id": "mo-22",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-17.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-17.jpeg",
+          "url": "https://files.catbox.moe/haetdu.jpeg",
+          "thumb": "https://files.catbox.moe/haetdu.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Valedictory Address by Senior Faculty & Organizing Secretaries"
         },
         {
           "id": "mo-23",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-18.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-18.jpeg",
+          "url": "https://files.catbox.moe/zk70cq.jpeg",
+          "thumb": "https://files.catbox.moe/zk70cq.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Faculty Exchange on Future Directions in Cancer Biochemistry"
         },
         {
           "id": "mo-24",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-19.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-19.jpeg",
+          "url": "https://files.catbox.moe/5jkkxy.jpeg",
+          "thumb": "https://files.catbox.moe/5jkkxy.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Laboratory Mentoring on Precision Diagnostic Methodologies"
         },
         {
           "id": "mo-25",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-20.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-20.jpeg",
+          "url": "https://files.catbox.moe/b9w0ez.jpeg",
+          "thumb": "https://files.catbox.moe/b9w0ez.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Research Scholars and Faculty Collaborative Discussion"
         },
         {
           "id": "mo-26",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-21.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-21.jpeg",
+          "url": "https://files.catbox.moe/cxtba2.jpeg",
+          "thumb": "https://files.catbox.moe/cxtba2.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Scientific Poster & Academic Presentation Review Session"
         },
         {
           "id": "mo-27",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-22.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-22.jpeg",
+          "url": "https://files.catbox.moe/eao1gt.jpeg",
+          "thumb": "https://files.catbox.moe/eao1gt.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Hands-on Skill Assessment & Practical Protocol Review"
         },
         {
           "id": "mo-28",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-23.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-23.jpeg",
+          "url": "https://files.catbox.moe/s0snk5.jpeg",
+          "thumb": "https://files.catbox.moe/s0snk5.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Distinguished Guest Felicitation & Memento Presentation"
         },
         {
           "id": "mo-29",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-24.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-24.jpeg",
+          "url": "https://files.catbox.moe/ntl6gs.jpeg",
+          "thumb": "https://files.catbox.moe/ntl6gs.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Formal Inauguration Gathering at Biochemistry Department"
         },
         {
           "id": "mo-30",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-25.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-25.jpeg",
+          "url": "https://files.catbox.moe/l85n3n.jpeg",
+          "thumb": "https://files.catbox.moe/l85n3n.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Delegate Assembly & Academic Networking Fellowship"
         },
         {
           "id": "mo-31",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-26.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-26.jpeg",
+          "url": "https://files.catbox.moe/biey5n.jpeg",
+          "thumb": "https://files.catbox.moe/biey5n.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Group Photo of Workshop Participants and Organizing Team"
         },
         {
           "id": "mo-32",
-          "url": "./assets/molecular-oncology-2026/workshop-gallery-27.jpeg",
-          "thumb": "./assets/molecular-oncology-2026/workshop-gallery-27.jpeg",
+          "url": "https://files.catbox.moe/9d61e0.jpeg",
+          "thumb": "https://files.catbox.moe/9d61e0.jpeg",
           "caption": "Molecular Oncology Workshop \u2014 Closing Remarks & Vote of Thanks by Department Leadership"
         }
       ]
@@ -2042,7 +2550,7 @@
       "location": "Tamil Nadu Chapter Assembly",
       "organizer": "AMBI Tamil Nadu Chapter",
       "description": "The flagship Annual State Conference and Academic Symposium of AMBI TN. A landmark gathering honoring research pioneers, clinical milestones, and the ongoing advancement of medical biochemistry education.",
-      "coverImage": "assets/pedigree-2025/pedigree-web-01.jpg",
+      "coverImage": "https://files.catbox.moe/tl24fq.jpg",
       "driveUrl": "https://drive.google.com/drive/folders/1izUIBqwPCqahDxVSKZdmlPk8nwkugz8g",
       "badge": "Annual Conference",
       "photoCount": 14,
@@ -2051,8 +2559,8 @@
           "id": "pedigree-2025-p01",
           "title": "Pedigree 2025 Conference Session 1",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (1)",
-          "url": "assets/pedigree-2025/pedigree-web-01.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-01.jpg",
+          "url": "https://files.catbox.moe/y95q1b.jpg",
+          "thumb": "https://files.catbox.moe/baf1jp.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2060,8 +2568,8 @@
           "id": "pedigree-2025-p02",
           "title": "Pedigree 2025 Conference Session 2",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (2)",
-          "url": "assets/pedigree-2025/pedigree-web-02.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-02.jpg",
+          "url": "https://files.catbox.moe/tl24fq.jpg",
+          "thumb": "https://files.catbox.moe/hijps7.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2069,8 +2577,8 @@
           "id": "pedigree-2025-p03",
           "title": "Pedigree 2025 Conference Session 3",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (3)",
-          "url": "assets/pedigree-2025/pedigree-web-03.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-03.jpg",
+          "url": "https://files.catbox.moe/3lruuh.jpg",
+          "thumb": "https://files.catbox.moe/v0o9kh.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2078,8 +2586,8 @@
           "id": "pedigree-2025-p04",
           "title": "Pedigree 2025 Conference Session 4",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (4)",
-          "url": "assets/pedigree-2025/pedigree-web-04.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-04.jpg",
+          "url": "https://files.catbox.moe/7zfdfz.jpg",
+          "thumb": "https://files.catbox.moe/m3mrfn.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2087,8 +2595,8 @@
           "id": "pedigree-2025-p05",
           "title": "Pedigree 2025 Conference Session 5",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (5)",
-          "url": "assets/pedigree-2025/pedigree-web-05.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-05.jpg",
+          "url": "https://files.catbox.moe/idwn2o.jpg",
+          "thumb": "https://files.catbox.moe/w4wxck.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2096,8 +2604,8 @@
           "id": "pedigree-2025-p06",
           "title": "Pedigree 2025 Conference Session 6",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (6)",
-          "url": "assets/pedigree-2025/pedigree-web-06.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-06.jpg",
+          "url": "https://files.catbox.moe/xqihcp.jpg",
+          "thumb": "https://files.catbox.moe/11mnjg.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2105,8 +2613,8 @@
           "id": "pedigree-2025-p07",
           "title": "Pedigree 2025 Conference Session 7",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (7)",
-          "url": "assets/pedigree-2025/pedigree-web-07.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-07.jpg",
+          "url": "https://files.catbox.moe/sh8nj2.jpg",
+          "thumb": "https://files.catbox.moe/mja00p.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2114,8 +2622,8 @@
           "id": "pedigree-2025-p08",
           "title": "Pedigree 2025 Conference Session 8",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (8)",
-          "url": "assets/pedigree-2025/pedigree-web-08.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-08.jpg",
+          "url": "https://files.catbox.moe/emijio.jpg",
+          "thumb": "https://files.catbox.moe/tcvikv.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2123,8 +2631,8 @@
           "id": "pedigree-2025-p09",
           "title": "Pedigree 2025 Conference Session 9",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (9)",
-          "url": "assets/pedigree-2025/pedigree-web-09.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-09.jpg",
+          "url": "https://files.catbox.moe/cmvl45.jpg",
+          "thumb": "https://files.catbox.moe/b7ri38.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2132,8 +2640,8 @@
           "id": "pedigree-2025-p10",
           "title": "Pedigree 2025 Conference Session 10",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (10)",
-          "url": "assets/pedigree-2025/pedigree-web-10.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-10.jpg",
+          "url": "https://files.catbox.moe/bcyifd.jpg",
+          "thumb": "https://files.catbox.moe/pn3mm8.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2141,8 +2649,8 @@
           "id": "pedigree-2025-p11",
           "title": "Pedigree 2025 Conference Session 11",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (11)",
-          "url": "assets/pedigree-2025/pedigree-web-11.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-11.jpg",
+          "url": "https://files.catbox.moe/p2ia5u.jpg",
+          "thumb": "https://files.catbox.moe/46aq3r.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2150,8 +2658,8 @@
           "id": "pedigree-2025-p12",
           "title": "Pedigree 2025 Conference Session 12",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (12)",
-          "url": "assets/pedigree-2025/pedigree-web-12.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-12.jpg",
+          "url": "https://files.catbox.moe/3f015h.jpg",
+          "thumb": "https://files.catbox.moe/bwky82.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2159,8 +2667,8 @@
           "id": "pedigree-2025-p13",
           "title": "Pedigree 2025 Conference Session 13",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (13)",
-          "url": "assets/pedigree-2025/pedigree-web-13.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-13.jpg",
+          "url": "https://files.catbox.moe/vyjbxx.jpg",
+          "thumb": "https://files.catbox.moe/lzt2j6.jpg",
           "width": 1800,
           "height": 1200
         },
@@ -2168,8 +2676,8 @@
           "id": "pedigree-2025-p14",
           "title": "Pedigree 2025 Conference Session 14",
           "caption": "Pedigree 2025 - Annual State Conference & Academic Symposium of AMBI TN (14)",
-          "url": "assets/pedigree-2025/pedigree-web-14.jpg",
-          "thumb": "assets/pedigree-2025/pedigree-thumb-14.jpg",
+          "url": "https://files.catbox.moe/bi8cd2.jpg",
+          "thumb": "https://files.catbox.moe/ny2a9z.jpg",
           "width": 1800,
           "height": 1200
         }
@@ -2472,24 +2980,52 @@
       };
 
       // ---------------- FULLSCREEN LIGHTBOX ----------------
+      function preloadAdjacentPhotos() {
+        if (!activeAlbum || !activeAlbum.photos || activeAlbum.photos.length <= 1) return;
+        const total = activeAlbum.photos.length;
+        const nextIdx = (currentPhotoIndex + 1) % total;
+        const prevIdx = (currentPhotoIndex - 1 + total) % total;
+        const imgNext = new Image(); imgNext.src = activeAlbum.photos[nextIdx].url;
+        const imgPrev = new Image(); imgPrev.src = activeAlbum.photos[prevIdx].url;
+      }
+
       window.ambitnOpenLightbox = function(photoIndex) {
         if (!activeAlbum || !activeAlbum.photos[photoIndex]) return;
         currentPhotoIndex = photoIndex;
-        updateLightboxContent();
 
         // Build filmstrip
         lightboxFilmstrip.innerHTML = activeAlbum.photos.map((p, idx) => `
-          <div class="filmstrip-thumb ${idx === photoIndex ? 'active' : ''}" onclick="ambitnJumpToPhoto(${idx})">
-            <img src="${p.thumb}" alt="thumb ${idx + 1}">
+          <div class="filmstrip-thumb ${idx === photoIndex ? 'active' : ''}" onclick="ambitnJumpToPhoto(${idx}, event)">
+            <img src="${p.thumb || p.url}" alt="thumb ${idx + 1}" loading="lazy">
           </div>
         `).join('');
 
+        updateLightboxContent();
         lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
       };
 
-      function updateLightboxContent() {
+      function updateLightboxContent(direction) {
+        if (!activeAlbum || !activeAlbum.photos[currentPhotoIndex]) return;
         const photo = activeAlbum.photos[currentPhotoIndex];
-        lightboxImg.style.opacity = '0.4';
+
+        // 1. Ambient blurred background update
+        const ambientBg = document.getElementById('lightbox-ambient-bg');
+        if (ambientBg) {
+          ambientBg.style.backgroundImage = `url('${photo.thumb || photo.url}')`;
+        }
+
+        // 2. Smooth directional slide animation
+        lightboxImg.classList.remove('slide-next', 'slide-prev');
+        if (direction === 'next') {
+          void lightboxImg.offsetWidth;
+          lightboxImg.classList.add('slide-next');
+        } else if (direction === 'prev') {
+          void lightboxImg.offsetWidth;
+          lightboxImg.classList.add('slide-prev');
+        }
+
+        lightboxImg.style.opacity = '0.3';
         lightboxImg.src = photo.url;
         lightboxImg.onload = function() {
           lightboxImg.style.opacity = '1';
@@ -2499,41 +3035,70 @@
         lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${activeAlbum.photos.length}`;
         lightboxDownload.href = photo.url;
 
-        // Update active thumb
+        // 3. Filmstrip highlight & Smooth container scroll ONLY (NEVER shifts the parent page frame!)
         const thumbs = lightboxFilmstrip.querySelectorAll('.filmstrip-thumb');
         thumbs.forEach((t, i) => {
           if (i === currentPhotoIndex) {
             t.classList.add('active');
-            t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            if (lightboxFilmstrip) {
+              const scrollTarget = t.offsetLeft - (lightboxFilmstrip.clientWidth / 2) + (t.clientWidth / 2);
+              lightboxFilmstrip.scrollTo({ left: Math.max(0, scrollTarget), behavior: 'smooth' });
+            }
           } else {
             t.classList.remove('active');
           }
         });
+
+        preloadAdjacentPhotos();
       }
 
-      window.ambitnNextPhoto = function() {
-        if (!activeAlbum) return;
+      window.ambitnNextPhoto = function(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (!activeAlbum || !activeAlbum.photos.length) return;
         currentPhotoIndex = (currentPhotoIndex + 1) % activeAlbum.photos.length;
-        updateLightboxContent();
+        updateLightboxContent('next');
       };
 
-      window.ambitnPrevPhoto = function() {
-        if (!activeAlbum) return;
+      window.ambitnPrevPhoto = function(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (!activeAlbum || !activeAlbum.photos.length) return;
         currentPhotoIndex = (currentPhotoIndex - 1 + activeAlbum.photos.length) % activeAlbum.photos.length;
-        updateLightboxContent();
+        updateLightboxContent('prev');
       };
 
-      window.ambitnJumpToPhoto = function(idx) {
+      window.ambitnJumpToPhoto = function(idx, e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (!activeAlbum || !activeAlbum.photos[idx]) return;
+        const dir = idx >= currentPhotoIndex ? 'next' : 'prev';
         currentPhotoIndex = idx;
-        updateLightboxContent();
+        updateLightboxContent(dir);
       };
 
       window.ambitnCloseLightbox = function() {
         lightbox.classList.remove('active');
+        if (!albumModal.classList.contains('active')) {
+          document.body.style.overflow = '';
+        }
       };
 
       // Keyboard & Gesture Navigation
       function setupKeyboardNavigation() {
+        // Backdrop click to close
+        lightbox.addEventListener('click', function(e) {
+          if (e.target.classList.contains('lightbox-main-stage') || 
+              e.target.classList.contains('lightbox-stage-center') || 
+              e.target.classList.contains('lightbox-backdrop-scrim') ||
+              e.target.id === 'cinematic-lightbox') {
+            ambitnCloseLightbox();
+          }
+        });
+
+        albumModal.addEventListener('click', function(e) {
+          if (e.target === albumModal) {
+            ambitnCloseAlbumModal();
+          }
+        });
+
         window.addEventListener('keydown', function(e) {
           if (lightbox.classList.contains('active')) {
             if (e.key === 'ArrowRight') {
@@ -2593,8 +3158,25 @@
         init();
       }
     })();
+    
+      // Auto-report iframe height to Wix Studio
+      function reportHeightToWix() {
+        try {
+          const root = document.getElementById('ambitn-gallery-root');
+          const h = (root ? root.scrollHeight : document.body.scrollHeight) || 800;
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'setHeight', height: h }, '*');
+            window.parent.postMessage(h, '*');
+          }
+        } catch (e) {}
+      }
+      window.addEventListener('load', reportHeightToWix);
+      window.addEventListener('resize', reportHeightToWix);
+      if (typeof ResizeObserver !== 'undefined') {
+        const obsEl = document.getElementById('ambitn-gallery-root') || document.body;
+        new ResizeObserver(reportHeightToWix).observe(obsEl);
+      }
+
   </script>
-</div>
-<!-- =======================================================================
-     END OF AMBI TN PREMIER CINEMATIC EVENT GALLERY EMBED
-     ======================================================================= -->
+</body>
+</html>
