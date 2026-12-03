@@ -23,6 +23,96 @@ const AMBI_GALLERY_DATA = {
   ],
   "albums": [
     {
+      "id": "kapv-bio-cme-2026",
+      "title": "KAPV BIO CME 2026",
+      "shortTitle": "KAPV BIO CME '26",
+      "year": 2026,
+      "category": "Academic Events",
+      "categoryLabel": "State Level CME",
+      "date": "2nd December 2026",
+      "location": "K.A.P. Viswanatham Government Medical College, Tiruchirappalli",
+      "organizer": "Department of Biochemistry, KAPVGMC & AMBI TN",
+      "description": "State-level CME 'KAPV BIO CME 2026' held on 02.12.2026 at K.A.P. Viswanatham Government Medical College, Tiruchirappalli in association with AMBI Tamil Nadu Chapter.",
+      "coverImage": "https://files.catbox.moe/l7g7sw.jpg",
+      "driveUrl": "https://www.ambitn.org",
+      "badge": "State Level CME",
+      "photoCount": 8,
+      "photos": [
+        {
+          "id": "kapv-bio-cme-2026-p01",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 1",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 1)",
+          "url": "https://files.catbox.moe/l7g7sw.jpg",
+          "thumb": "https://files.catbox.moe/hpxial.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p02",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 2",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 2)",
+          "url": "https://files.catbox.moe/aavg8m.jpg",
+          "thumb": "https://files.catbox.moe/ncpasu.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p03",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 3",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 3)",
+          "url": "https://files.catbox.moe/sxkkfk.jpg",
+          "thumb": "https://files.catbox.moe/89oxsc.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p04",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 4",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 4)",
+          "url": "https://files.catbox.moe/6gxcd4.jpg",
+          "thumb": "https://files.catbox.moe/cfe4sr.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p05",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 5",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 5)",
+          "url": "https://files.catbox.moe/nxj7k0.jpg",
+          "thumb": "https://files.catbox.moe/j2ueqf.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p06",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 6",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 6)",
+          "url": "https://files.catbox.moe/zxsyvl.jpg",
+          "thumb": "https://files.catbox.moe/1pi7tp.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p07",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 7",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 7)",
+          "url": "https://files.catbox.moe/9ayok0.jpg",
+          "thumb": "https://files.catbox.moe/ppia9w.jpg",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "kapv-bio-cme-2026-p08",
+          "title": "KAPV BIO CME 2026 \u2013 Event Highlight 8",
+          "caption": "KAPV BIO CME 02.12.2026 \u2013 Academic Sessions & Highlights (Photo 8)",
+          "url": "https://files.catbox.moe/99697u.jpg",
+          "thumb": "https://files.catbox.moe/geh131.jpg",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
       "id": "biomatrix-2026",
       "title": "BIOMATRIX '26: Connecting the Molecular Dots",
       "shortTitle": "BIOMATRIX '26",

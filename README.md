@@ -14,9 +14,16 @@ A world-class, premium redesign of the **Association of Medical Biochemists of I
 
 ---
 
-## 🏛️ Integrated Event Albums (91 Total High-Definition Photos)
+## 🏛️ Integrated Event Albums (99 Total High-Definition Photos)
 
-1. **BIOMATRIX '26 - CME ("Connecting the Molecular Dots")**
+1. **KAPV BIO CME 2026**
+   - **Date**: 2nd December 2026
+   - **Venue**: K.A.P. Viswanatham Government Medical College, Tiruchirappalli
+   - **Organiser**: Department of Biochemistry, KAPVGMC & AMBI TN
+   - **Photos**: 8 curated photos in [`assets/kapv-bio-cme-2026/`](assets/kapv-bio-cme-2026/) (High-res cloud CDN enabled)
+   - **Action**: Direct link to Details & Registration ([ambitn.org](https://www.ambitn.org))
+
+2. **BIOMATRIX '26 - CME ("Connecting the Molecular Dots")**
    - **Date**: 26th November 2026
    - **Venue**: Auditorium, Government Medical College, Karur
    - **Organiser**: Department of Biochemistry, Government Medical College, Karur & AMBI TN
